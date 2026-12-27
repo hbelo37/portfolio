@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMARTe Pricing Revamp | Harsh Belose</title><meta name="description" content="How Harsh Belose led SMARTe’s transition to usage-based monetization, including SKU architecture, adoption, commercial trade-offs and rollout."><meta property="og:type" content="article"><meta property="og:title" content="From selling seats to selling data — Harsh Belose"><meta property="og:description" content="SMARTe pricing and monetization case study"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#faf8f4;--card:#fff;--ink:#141414;--mute:#85817a;--line:rgba(20,20,20,.08);--sh:0 10px 34px rgba(60,50,30,.09);--hi:#e4572e;--folder:#cfe6fb;--folder2:#a9d0f5;--dkbg:#17171b;--ph1:#efe6d6;--ph2:#f7d9c8;--phc:#6b5f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--card:#1b1b1f;--ink:#f2f2f0;--mute:#8f8f98;--line:rgba(255,255,255,.09);--sh:0 12px 32px rgba(0,0,0,.45);--folder:#4a6f94;--folder2:#3a5877;--dkbg:#26262c;--hi:#ff7a4d;--ph1:#26231f;--ph2:#33261f;--phc:#b9ad98;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f11;--card:#1b1b1f;--ink:#f2f2f0;--mute:#8f8f98;--line:rgba(255,255,255,.09);--sh:0 12px 32px rgba(0,0,0,.45);--folder:#4a6f94;--folder2:#3a5877;--dkbg:#26262c;--hi:#ff7a4d;--ph1:#26231f;--ph2:#33261f;--phc:#b9ad98;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,sans-serif}
+a{color:inherit}button{font-family:inherit;color:inherit}
+/* Long-form case study: restrained editorial layout, native to the portfolio. */
+#ov.pricing-view .win{width:min(1270px,100%);height:min(92vh,930px)}
+#ov.pricing-view #wb{padding:25px clamp(24px,3vw,54px) 56px;scroll-behavior:smooth}
+.pricing-doc{--pd-green:#18834f;--pd-blue:#2563a8;--pd-soft:rgba(127,120,105,.075);max-width:900px;margin:auto;line-height:1.65}
+:root[data-theme="dark"] .pricing-doc{--pd-green:#6bd6a0;--pd-blue:#83afe0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pricing-doc{--pd-green:#6bd6a0;--pd-blue:#83afe0}}
+.pricing-doc p{max-width:none;color:var(--ink);line-height:1.7;font-size:15px;margin:0 0 15px}
+.pd-hero{padding:22px 0 10px;border-bottom:1px solid var(--line)}
+.pd-overline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:12px;font-weight:600}
+.pd-dot{width:4px;height:4px;background:var(--mute);border-radius:50%}.pd-status{margin-left:auto;color:var(--pd-green);background:rgba(23,140,80,.11);padding:4px 10px;border-radius:99px}
+.pricing-doc .pd-hero h3{font-size:clamp(36px,4.2vw,64px);line-height:1.04;letter-spacing:-.055em;margin:20px 0 16px;max-width:750px}
+.pricing-doc .pd-lead{font-size:19px;line-height:1.5;color:var(--mute);max-width:660px;margin-bottom:22px}
+.pd-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;gap:12px;margin:20px 0}
+.pd-facts small,.pd-facts b{display:block}.pd-facts small{font-size:12px;color:var(--mute)}.pd-facts b{font-size:14px;font-weight:650}
+.pd-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pd-metrics>div,.pd-final-metrics>div{background:var(--pd-soft);border:1px solid var(--line);border-radius:13px;padding:17px 19px}
+.pd-metrics strong,.pd-final-metrics strong{display:block;font-size:clamp(27px,3.25vw,38px);font-weight:750;color:var(--pd-green);letter-spacing:-.045em;line-height:1.12}
+.pd-metrics span,.pd-final-metrics span{display:block;font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
+.pricing-doc .pd-note,.pricing-doc .pd-caption{font-size:11px;color:var(--mute);line-height:1.5;margin:10px 0}
+.pd-toc{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;background:var(--card);border-bottom:1px solid var(--line);margin:0 0 12px;padding:10px 0;scrollbar-width:thin}
+.pd-toc button{border:0;background:transparent;color:var(--mute);font-size:12px;font-weight:600;padding:7px 10px;border-radius:7px;cursor:pointer;flex:none}
+.pd-toc button.on{background:var(--pd-soft);color:var(--ink);box-shadow:inset 0 -2px 0 var(--pd-blue)}
+.pricing-doc .pd-section{margin:0;padding:35px 0 28px;border-bottom:1px solid var(--line)}
+.pd-kicker{font-size:12px;color:var(--pd-blue);font-weight:700;letter-spacing:.035em;margin-bottom:7px}
+.pricing-doc .pd-section h4{font-size:clamp(25px,2.8vw,36px);line-height:1.13;letter-spacing:-.035em;margin:0 0 16px;max-width:740px}
+.pricing-doc h5{font-size:18px;margin:26px 0 12px;letter-spacing:-.02em}
+.pd-problems,.pd-risk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.pd-problems>div,.pd-risk-grid>div{padding:16px;border-radius:12px;background:var(--pd-soft);border:1px solid var(--line)}
+.pd-problems b,.pd-risk-grid b{display:block;font-size:15px;margin-bottom:5px;line-height:1.3}
+.pd-problems p,.pd-risk-grid p{font-size:13px;color:var(--mute);margin:0;line-height:1.55}
+.pd-glyph{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;font-size:20px;color:var(--pd-blue);background:rgba(68,128,190,.13);margin-bottom:14px}
+.pd-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pd-compare-card{padding:18px;background:var(--pd-soft);border:1px solid var(--line);border-radius:14px;min-width:0}
+.pd-compare-label{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:11px;font-weight:600}.pd-compare-label span{color:var(--ink)}
+.pd-seats,.pd-people{display:flex;justify-content:center;align-items:center;gap:12px;margin:23px 0 0;height:61px}.pd-seats>div{display:flex;flex-direction:column;align-items:center;gap:8px}.pd-seats i,.pd-people i{position:relative;display:block;background:#9ca3af;width:24px;height:19px;border-radius:8px 8px 4px 4px;margin-top:13px}.pd-seats i:before,.pd-people i:before{content:"";position:absolute;left:6px;top:-13px;width:12px;height:12px;border-radius:50%;background:inherit}.pd-seats small{font-size:10px;background:rgba(127,120,105,.15);padding:2px 7px;border-radius:4px;color:var(--mute)}
+.pd-compare-rule{height:30px;border-bottom:1px solid var(--line);margin-bottom:15px}
+.pd-people{gap:9px;height:37px; margin-top:20px}.pd-people i{background:var(--pd-green);width:17px;height:15px}.pd-people i:before{left:4px;width:9px;height:9px;top:-10px}
+.pd-connect{display:flex;justify-content:space-evenly;height:15px;margin:5px auto 0;max-width:155px}.pd-connect i{height:15px;border-left:1px solid var(--pd-green);opacity:.6}
+.pd-pool{color:var(--pd-green);text-align:center;border:1px solid rgba(28,141,80,.35);background:rgba(23,140,80,.08);border-radius:8px;padding:5px;font-size:12px;font-weight:650;margin:0 0 15px}
+.pd-compare-card b{font-size:15px}.pd-compare-card p{font-size:13px;color:var(--mute);margin:4px 0 0}
+.pd-architecture{margin:22px 0 0;background:var(--pd-soft);padding:20px;border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;align-items:center}
+.pd-arch-node{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:9px;width:min(100%,480px);font-size:14px;line-height:1.4}
+.pd-arch-node small{color:var(--mute);font-size:11px;margin-top:4px}.pd-arch-pool{background:rgba(56,126,205,.12);border-color:rgba(56,126,205,.3);color:var(--pd-blue)}
+.pd-flow{width:1px;height:20px;background:var(--mute);opacity:.65;position:relative}.pd-flow:after{content:"";width:5px;height:5px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);transform:rotate(45deg);position:absolute;bottom:1px;left:-2px}
+.pd-arch-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,480px)}.pd-three{grid-template-columns:repeat(3,minmax(0,1fr))}.pd-arch-row .pd-arch-node{width:100%;min-width:0;padding:9px 6px;font-size:12px}
+.pd-skus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px;margin:9px 0 4px}.pd-skus span{font-size:11px;line-height:1.3;border-radius:5px;background:var(--pd-soft);padding:6px 3px}
+.pd-architecture figcaption{font-size:11px;line-height:1.5;color:var(--mute);margin-top:16px;text-align:center}
+.pricing-doc .pd-decision-title{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:23px 0 7px}
+.pd-simulator{border:1px solid var(--line);border-radius:14px;background:var(--pd-soft);padding:20px;margin:16px 0}
+.pd-sim-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pd-sim-top small,.pd-sim-result small{font-size:12px;color:var(--mute);display:block}.pd-sim-top strong{font-size:30px;display:block;letter-spacing:-.04em}.pd-sim-top em{font-size:12px;color:var(--mute);font-style:normal;font-weight:500}.pd-tag{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.pd-bar,.pd-chart-track{height:8px;background:rgba(127,120,105,.17);border-radius:9px;overflow:hidden;margin:8px 0 16px}.pd-bar i,.pd-chart-track i{height:100%;display:block;border-radius:9px;background:var(--pd-blue);transition:width .17s}
+.pd-sim-controls{display:grid;gap:8px}.pd-sim-controls label{font-size:13px;display:flex;justify-content:space-between;gap:8px}.pd-sim-controls input{width:100%;accent-color:var(--pd-blue);margin:0 0 9px;cursor:pointer}
+.pd-sim-result{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);padding:11px 13px;border-radius:10px;border:1px solid var(--line);margin:8px 0 0}
+.pd-sim-result strong{font-size:27px;color:var(--pd-green);line-height:1.3}.pd-sim-result>span{font-size:11px;max-width:190px;text-align:right;color:var(--mute)}
+.pd-steps,.pd-dupe{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0;padding:12px;background:var(--pd-soft);border:1px solid var(--line);border-radius:12px}
+.pd-steps span,.pd-dupe div{flex:1;min-width:0;text-align:center;background:var(--card);border:1px solid var(--line);padding:9px 5px;border-radius:7px;font-size:12px;line-height:1.3}.pd-steps i,.pd-dupe>span{font-style:normal;color:var(--mute)}.pd-dupe small{display:block;color:var(--mute);font-size:11px;margin-top:3px;font-weight:400}
+.pd-workstreams{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:20px 0}.pd-workstreams>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.5fr);gap:14px;padding:12px 15px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45}.pd-workstreams>div:last-child{border:0}.pd-workstreams span{color:var(--mute)}
+.pd-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}.pd-timeline>div{border-top:2px solid var(--pd-blue);padding-top:14px;position:relative}.pd-timeline>div:before{content:"";width:8px;height:8px;background:var(--pd-blue);border-radius:50%;position:absolute;left:0;top:-5px}.pd-timeline time{display:block;font-size:12px;color:var(--pd-blue);font-weight:700}.pd-timeline b{display:block;font-size:14px;line-height:1.4;margin:4px 0}.pd-timeline p{font-size:12px;line-height:1.5;color:var(--mute)}
+.pd-impact-hero{display:flex;align-items:center;gap:20px;border:1px solid rgba(23,140,80,.24);border-radius:13px;background:rgba(23,140,80,.07);padding:20px;margin:20px 0}.pd-impact-hero>strong{font-size:clamp(32px,4vw,50px);line-height:1;letter-spacing:-.05em;flex:none;color:var(--pd-green)}.pd-impact-hero b{font-size:15px}.pd-impact-hero p{font-size:12px;color:var(--mute);line-height:1.5;margin:5px 0 0}
+.pd-impact-chart{border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin:15px 0}.pd-chart-row{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;align-items:center;gap:10px;margin-top:12px;font-size:13px}.pd-chart-track{height:19px;margin:0;border-radius:4px}.pd-chart-track i{background:#93979c;border-radius:4px}.pd-chart-track.pd-after i{background:var(--pd-green)}.pd-impact-chart small{color:var(--mute);font-size:11px;display:block;margin-top:10px}
+.pd-final-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pd-partners{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:17px 0}.pd-partners span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:7px;padding:5px 13px}.pd-partners p{font-size:13px;margin:0;color:var(--mute)}
+.pd-retro blockquote{border-left:3px solid var(--pd-blue);background:var(--pd-soft);margin:20px 0 0;padding:17px 20px;font-size:17px;font-weight:650;line-height:1.5;letter-spacing:-.02em}
+#ov .pricing-doc .pd-retro{border-bottom:0}
+@media(max-width:950px){.pd-problems,.pd-risk-grid{grid-template-columns:1fr}.pd-problems>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:3px 10px}.pd-glyph{grid-row:span 2;margin:0}.pd-problems p{grid-column:2}.pd-impact-hero{flex-wrap:wrap;gap:10px}}
+@media(max-width:700px){#ov.pricing-view .win{height:calc(100dvh - 28px)}#ov.pricing-view #wb{padding:15px 16px 40px}.pd-hero{padding-top:8px}.pd-facts{grid-template-columns:1fr 1fr}.pd-facts>div:last-child{grid-column:1/-1}.pd-compare{gap:8px}.pd-compare-card{padding:11px}.pd-seats,.pd-people{gap:6px}.pd-seats small{padding:2px 4px}.pd-compare-label{flex-direction:column;gap:1px}.pd-metrics>div,.pd-final-metrics>div{padding:12px}.pd-metrics strong,.pd-final-metrics strong{font-size:25px}.pd-metrics span,.pd-final-metrics span{font-size:11px}.pd-architecture{padding:12px}.pd-skus{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-steps,.pd-dupe{gap:5px;padding:8px;flex-wrap:wrap}.pd-steps span,.pd-dupe div{min-width:70px}.pd-timeline{grid-template-columns:1fr;gap:0}.pd-timeline>div{border-top:0;border-left:2px solid var(--pd-blue);padding:0 0 10px 15px}.pd-timeline>div:before{left:-5px;top:4px}.pd-workstreams>div{grid-template-columns:1fr;gap:2px}.pd-sim-result{align-items:flex-start}.pd-sim-result>span{max-width:120px}.pd-overline{font-size:11px}}
+@media(max-width:390px){.pd-compare{grid-template-columns:1fr}.pd-final-metrics{grid-template-columns:1fr}.pd-final-metrics>div{display:flex;align-items:center;gap:10px}.pd-final-metrics span{margin:0}}
+@media(prefers-reduced-motion:reduce){#ov.pricing-view #wb{scroll-behavior:auto}.pd-bar i,.pd-chart-track i{transition:none}}
+
+
+:root{--page-header:58px}
+body{background:var(--card)}
+html{scroll-padding-top:calc(var(--page-header) + 24px)}
+.cs-top{position:sticky;top:0;z-index:20;height:var(--page-header);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);background:var(--card);padding:0 clamp(16px,4vw,64px)}
+.cs-home{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}.cs-home:hover{color:var(--pd-blue,#2563a8)}
+.cs-top .cs-name{font-size:13px;color:var(--mute);text-align:center}.cs-theme{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:5px 9px;font-size:17px;cursor:pointer}
+.cs-layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,820px);gap:clamp(28px,5vw,84px);justify-content:center;align-items:start;padding:42px clamp(20px,4vw,56px) 80px}
+.cs-nav{position:sticky;top:calc(var(--page-header) + 35px);max-height:calc(100vh - var(--page-header) - 60px);overflow:auto;padding:4px 18px 12px 0}
+.cs-nav-title{font-size:12px;color:var(--mute);margin:0 0 10px;font-weight:600}
+.cs-nav a{display:block;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;line-height:1.3;padding:9px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0;transition:color .15s,background .15s}
+.cs-nav a:hover{color:var(--ink);background:rgba(127,120,105,.07)}.cs-nav a.on{color:var(--ink);border-left-color:#3678bb;background:rgba(56,126,205,.09);font-weight:650}
+.cs-nav .cs-nav-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:12px;color:var(--mute)}
+.cs-mobile-jump{display:none}
+.pricing-doc{width:100%;max-width:none;min-width:0}.pd-hero{padding-top:6px}.pricing-doc .pd-hero h3{font-size:clamp(41px,5vw,66px)}
+.pricing-doc .pd-section{scroll-margin-top:8px;padding:42px 0 34px}.pricing-doc p{font-size:16px}
+.pricing-doc .pd-section h4{font-size:clamp(26px,3vw,38px)}
+.pd-problems p,.pd-risk-grid p,.pd-compare-card p,.pd-timeline p,.pricing-doc .pd-note,.pricing-doc .pd-caption,.pd-impact-hero p,.pd-partners p{font-size:13px}
+.cs-footer{padding:32px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:13px}.cs-footer a{text-decoration:none;color:var(--ink);font-weight:600}
+@media(max-width:950px){.cs-layout{grid-template-columns:170px minmax(0,1fr);gap:26px}.cs-nav{padding-right:0}}
+@media(max-width:700px){:root{--page-header:52px}html{scroll-padding-top:110px}.cs-top{padding:0 14px}.cs-top .cs-name{display:none}.cs-layout{display:block;padding:20px 18px 44px}.cs-nav{display:none}.cs-mobile-jump{display:block;position:sticky;top:var(--page-header);z-index:10;padding:8px 18px;background:var(--card);border-bottom:1px solid var(--line)}.cs-mobile-jump select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:8px;font:inherit;font-size:14px}.pricing-doc .pd-section{padding:30px 0 25px}.pricing-doc .pd-hero h3{font-size:42px}.pricing-doc p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="cs-top"><a href="index.html?case=pricing" class="cs-home">← Portfolio</a><span class="cs-name">Harsh Belose · SMARTe pricing revamp</span><button class="cs-theme" id="cs-theme" aria-label="Toggle color theme">◐</button></header>
+<div class="cs-mobile-jump"><label for="cs-jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Jump to section</label><select id="cs-jump" aria-label="Jump to section"><option value="pd-overview">Overview</option><option value="pd-problem">Problem</option><option value="pd-strategy">Strategy</option><option value="pd-system">Architecture</option><option value="pd-decisions">Decisions</option><option value="pd-risk">Risk</option><option value="pd-execution">Execution</option><option value="pd-impact">Impact</option><option value="pd-retro">Learnings</option></select></div>
+<div class="cs-layout"><aside class="cs-nav" aria-label="Case study navigation"><p class="cs-nav-title">On this page</p><a href="#pd-overview" class="on" aria-current="location">Overview</a><a href="#pd-problem">Problem</a><a href="#pd-strategy">Strategy</a><a href="#pd-system">Architecture</a><a href="#pd-decisions">Decisions</a><a href="#pd-risk">Risk</a><a href="#pd-execution">Execution</a><a href="#pd-impact">Impact</a><a href="#pd-retro">Learnings</a><p class="cs-nav-foot">SMARTe · Pricing &amp; monetization</p></aside><main>
+<article class="pricing-doc">
+  <header class="pd-hero" id="pd-overview">
+    <div class="pd-overline"><span>SMARTe</span><span class="pd-dot"></span><span>Platform & monetization</span><span class="pd-status">Shipped</span></div>
+    <h3>From selling seats<br>to selling data.</h3>
+    <p class="pd-lead">Building a usage-based monetization engine for a B2B sales intelligence platform — designed for adoption, scalable data delivery and API-led growth.</p>
+    <div class="pd-facts"><div><small>Role</small><b>Sole Product Manager</b></div><div><small>Timeline</small><b>Jun 2025 – Jan 2026</b></div><div><small>Partners</small><b>Clay · Apollo</b></div></div>
+    <div class="pd-metrics">
+      <div><strong>60–80%</strong><span>Higher revenue under the new model</span></div>
+      <div><strong>8 → 31</strong><span>Average users per client</span></div>
+      <div><strong>2×</strong><span>Credit consumption</span></div>
+      <div><strong>+51%</strong><span>New client onboarding</span></div>
+    </div>
+    <p class="pd-note">Revenue comparison over approximately 11–12 months across different customer populations; not a same-customer expansion metric.</p>
+  </header>
+  
+  <section id="pd-problem" class="pd-section">
+    <div class="pd-kicker">Business context</div><h4>Our unit of pricing no longer matched our unit of value.</h4>
+    <p>SMARTe provides account and contact intelligence to Sales, Marketing and RevOps teams. Its original license-based model supported a standalone SaaS application. But as the business evolved into a data provider for external platforms and headless workflows, the model began to constrain both adoption and monetization.</p>
+    <p>Through product adoption analysis, historical consumption patterns, competitor research and discussions with Sales and Customer Success, I identified three limitations.</p>
+    <div class="pd-problems"><div><span class="pd-glyph">↗</span><b>Adoption friction</b><p>Every additional user needed a paid license, creating a barrier to wider team adoption.</p></div><div><span class="pd-glyph">↔</span><b>API monetization</b><p>Charging for seats did not fit data consumed by other platforms or headless workflows.</p></div><div><span class="pd-glyph">≋</span><b>Granular value</b><p>Data and AI capabilities had different value and delivery costs, but the model lacked independent pricing flexibility.</p></div></div>
+  </section>
+  <section id="pd-strategy" class="pd-section">
+    <div class="pd-kicker">Product strategy</div><h4>Make access frictionless. Monetize consumption.</h4>
+    <p>Working with leadership, I helped define a strategy to remove the license dependency, allow unlimited users, monetize the specific value delivered, and establish a unified framework across the platform and APIs. The direction was agreed; the challenge was translating it into an extensible product system.</p>
+    <div class="pd-compare">
+      <div class="pd-compare-card"><div class="pd-compare-label">Before <span>License-based</span></div><div class="pd-seats"><div><i></i><small>Seat</small></div><div><i></i><small>Seat</small></div><div><i></i><small>Seat</small></div></div><div class="pd-compare-rule"></div><b>Revenue follows seats</b><p>Additional user requires a license. Data consumption is constrained by the existing access model.</p></div>
+      <div class="pd-compare-card pd-next"><div class="pd-compare-label">After <span>Usage-based</span></div><div class="pd-people"><i></i><i></i><i></i><i></i><i></i></div><div class="pd-connect"><i></i><i></i><i></i><i></i><i></i></div><div class="pd-pool">Shared credit pool</div><b>Revenue follows consumption</b><p>Unlimited users draw from a common credit balance. Specific data products can be monetized independently.</p></div>
+    </div>
+    <p class="pd-caption">The conceptual shift: from access-based monetization to consumption-based monetization.</p>
+  </section>
+  <section id="pd-system" class="pd-section">
+    <div class="pd-kicker">System architecture</div><h4>One credit currency. Independently configurable SKUs.</h4>
+    <p>I designed the SKU and credit consumption framework to separate the data product, its consumption cost, access permissions and delivery channel, allowing future data and AI capabilities to join the same monetization system.</p>
+    <figure class="pd-architecture">
+      <div class="pd-arch-node"><b>Subscription & contracted credits</b><small>Commercial plan and credit allocation</small></div><div class="pd-flow"></div>
+      <div class="pd-arch-node pd-arch-pool"><b>Organization credit pool</b><small>Shared balance across users and workflows</small></div><div class="pd-flow"></div>
+      <div class="pd-arch-row"><div class="pd-arch-node"><b>Entitlements</b><small>Org permissions · User limits</small></div><div class="pd-arch-node"><b>Metering rules</b><small>Delivery history · Validity</small></div></div><div class="pd-flow"></div>
+      <div class="pd-arch-node pd-sku-node"><b>SKU & credit engine</b><div class="pd-skus"><span>Lead Basic</span><span>Direct Dial</span><span>Account Basic</span><span>Technographics</span><span>Signals</span><span>Future AI SKUs</span></div><small>Independent consumption costs and charging logic</small></div><div class="pd-flow"></div>
+      <div class="pd-arch-row pd-three"><div class="pd-arch-node"><b>Web platform</b></div><div class="pd-arch-node"><b>Public APIs</b></div><div class="pd-arch-node"><b>Partner platforms</b></div></div><div class="pd-flow"></div>
+      <div class="pd-arch-node pd-arch-end"><b>Metering, billing & reporting</b><small>Usage Overview · Credit Statement · Consumption History</small></div>
+      <figcaption>Conceptual monetization architecture — not an internal engineering diagram.</figcaption>
+    </figure>
+  </section>
+  <section id="pd-decisions" class="pd-section">
+    <div class="pd-kicker">Key product decisions</div><h4>Design for adoption without losing control of consumption.</h4>
+    <p class="pd-decision-title">01 · Shared pool, individual limits</p><p>Unlimited users remove adoption friction but introduce the risk of one user consuming a disproportionate share of the organization's balance. I defined an organization-level shared credit pool with configurable individual consumption limits. A limit controls spend; it does not reserve credits.</p>
+    <div class="pd-simulator">
+      <div class="pd-sim-top"><div><small>Organization pool</small><strong><span id="pd-org">9,200</span> <em>credits</em></strong></div><span class="pd-tag">Illustrative</span></div>
+      <div class="pd-bar"><i id="pd-org-bar" style="width:92%"></i></div>
+      <div class="pd-sim-controls"><label for="pd-limit">Individual spending limit <b id="pd-limit-val">2,000</b></label><input id="pd-limit" type="range" min="1000" max="5000" step="500" value="2000"><label for="pd-used">Credits consumed <b id="pd-used-val">800</b></label><input id="pd-used" type="range" min="0" max="2000" step="100" value="800"></div>
+      <div class="pd-sim-result"><div><small>Available to this user</small><strong id="pd-remaining">1,200</strong></div><span>Limited by remaining user allowance and organization balance.</span></div>
+      <p class="pd-note">Drag either slider to explore a simplified 10,000-credit pool. All values are illustrative, not customer data.</p>
+    </div>
+    <p class="pd-decision-title">02 · Charge for applicable data delivery</p><p>Charging follows the applicable data or service delivered, rather than treating every interaction as having equivalent value. Independent SKU costs allow customer spend to reflect the value received.</p>
+    <div class="pd-steps"><span>Request</span><i>→</i><span>Check entitlement</span><i>→</i><span>Deliver data</span><i>→</i><span>Meter SKU</span></div>
+    <p class="pd-decision-title">03 · Prevent duplicate consumption</p><p>Charging repeatedly for previously delivered data would undermine trust. I defined validity-based charging rules and delivery history checks to avoid duplicate deductions within the applicable validity period.</p>
+    <div class="pd-dupe"><div><b>New delivery</b><small>Applicable SKU charged</small></div><span>→</span><div><b>Within validity</b><small>No duplicate charge</small></div><span>→</span><div><b>After expiry</b><small>Re-evaluate charging</small></div></div>
+    <p class="pd-decision-title">04 · Build for future monetization</p><p>By keeping SKU costs configurable rather than tightly coupling credit deductions to features, the framework could extend to new data services and AI products without rebuilding billing.</p>
+  </section>
+  <section class="pd-section" id="pd-risk">
+    <div class="pd-kicker">Commercial risk</div><h4>Revenue predictability was the hardest trade-off.</h4>
+    <p>Removing seat-based charges introduced uncertainty about deal values, credit consumption, renewals and recurring revenue. Existing customers could also spend less under the new model.</p>
+    <div class="pd-risk-grid"><div><b>Forecast from history</b><p>Used historical consumption patterns to estimate customer credit requirements.</p></div><div><b>Encourage commitment</b><p>Introduced volume-based pricing tiers to encourage larger credit commitments.</p></div><div><b>Validate after launch</b><p>Monitored consumption and revenue to assess commercial assumptions.</p></div></div>
+    <p>We accepted a degree of short-term revenue uncertainty as part of a long-term strategic move towards data-led monetization.</p>
+  </section>
+  <section id="pd-execution" class="pd-section">
+    <div class="pd-kicker">Execution & migration</div><h4>Translate strategy into a cross-functional transformation.</h4>
+    <p>As the sole Product Manager, I owned the requirements, prioritization, roadmap and engineering execution, coordinating with leadership, design, engineering, Sales, CSM, Finance and Product Operations.</p>
+    <div class="pd-workstreams"><div><b>Pricing & subscriptions</b><span>Shift commercial packaging from licenses to credits.</span></div><div><b>User management</b><span>Unlimited users with controlled consumption.</span></div><div><b>SKU engine</b><span>Granular and configurable charging.</span></div><div><b>Data reveals</b><span>Deliver and monetize individual data products.</span></div><div><b>Usage Overview</b><span>Visibility into usage and delivery.</span></div><div><b>Credit Statement</b><span>Transparency into credit deductions.</span></div><div><b>Public APIs & partners</b><span>Consumption-based data monetization beyond the platform.</span></div></div>
+    <h5>Phased rollout</h5><div class="pd-timeline"><div><time>Jun 2025</time><b>Discovery & strategy</b><p>Usage analysis, competitive research and monetization direction.</p></div><div><time>Nov 2025</time><b>Phased launch</b><p>Initial production rollout, preserving existing commitments.</p></div><div><time>Jan 2026</time><b>Full product rollout</b><p>Completed phased release; existing customers transitioned at renewal.</p></div></div>
+    <p>New customers entered the usage-based model directly. Existing paying customers retained commercial commitments until renewal, separating the technical release from the commercial migration.</p>
+  </section>
+  <section id="pd-impact" class="pd-section">
+    <div class="pd-kicker">Business impact</div><h4>Greater adoption and a new path to revenue.</h4>
+    <div class="pd-impact-hero"><strong>60–80%</strong><div><b>Higher revenue under usage-based pricing</b><p>Compared with the previous model over approximately 11–12 months. Customer populations differed, so this is not a like-for-like ARR expansion measure.</p></div></div>
+    <div class="pd-impact-chart"><b>Average users per client</b><div class="pd-chart-row"><span>Before</span><div class="pd-chart-track"><i style="width:25.81%"></i></div><strong>8</strong></div><div class="pd-chart-row"><span>After</span><div class="pd-chart-track pd-after"><i style="width:100%"></i></div><strong>31</strong></div><small>Nearly fourfold increase in average users per client.</small></div>
+    <div class="pd-final-metrics"><div><strong>2×</strong><span>Credit consumption</span></div><div><strong>+51%</strong><span>New client onboarding</span></div><div><strong>2</strong><span>API partnerships</span></div></div>
+    <div class="pd-partners"><span>Clay</span><span>Apollo</span><p>SMARTe began participating in the broader data ecosystem as an API partner.</p></div>
+  </section>
+  <section id="pd-retro" class="pd-section pd-retro">
+    <div class="pd-kicker">Retrospective</div><h4>Forecast before transforming the revenue model.</h4>
+    <p>If I were leading the transformation again, I would define a revenue forecasting framework before changing the pricing model. Historical consumption gave us a starting point, but structured forecasting would have helped anticipate consumption, deal values, renewals and commercial risk earlier.</p>
+    <blockquote>A pricing transformation is not just a billing or packaging exercise. It changes product adoption, customer behavior, sales forecasting and the economics of the business.</blockquote>
+  </section>
+</article>
+<footer class="cs-footer"><a href="index.html?case=pricing">← Back to portfolio</a><span>Harsh Belose</span></footer></main></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},all=Array.from(document.querySelectorAll('.cs-nav a[href^="#"]')),sections=all.map(function(el){return $(el.hash.slice(1))}),jump=$('cs-jump');
+function mark(i){all.forEach(function(el,n){el.classList.toggle('on',n===i);if(n===i)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')});if(sections[i])jump.value=sections[i].id;}
+function updateNav(){var threshold=window.innerWidth<=700?140:110,index=0;sections.forEach(function(sec,i){if(sec.getBoundingClientRect().top<=threshold)index=i});if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)index=sections.length-1;mark(index)}
+all.forEach(function(el,i){el.addEventListener('click',function(){mark(i)})});jump.onchange=function(){var sec=$(jump.value);if(sec){history.pushState(null,'','#'+sec.id);sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};window.addEventListener('scroll',updateNav,{passive:true});updateNav();
+$('cs-theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';};
+var limit=$('pd-limit'),used=$('pd-used'),fmt=function(x){return Number(x).toLocaleString('en-US')};
+function update(){var l=+limit.value;used.max=l;var u=Math.min(+used.value,l);used.value=u;$('pd-limit-val').textContent=fmt(l);$('pd-used-val').textContent=fmt(u);$('pd-org').textContent=fmt(10000-u);$('pd-org-bar').style.width=((10000-u)/100)+'%';$('pd-remaining').textContent=fmt(Math.min(l-u,10000-u))}
+limit.oninput=used.oninput=update;update();
+})();
+</script></body></html>
