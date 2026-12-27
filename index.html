@@ -212,7 +212,7 @@ html[data-focus] #wClock,html[data-focus] #wHevy,html[data-focus] #wMusic,html[d
 /* ---- v7: iOS notifications, floaty kind words, focus default ---- */
 .nts2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0}
 .ntf{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:22px;font:inherit;color:#000;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);animation:nIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.09s)}
-button.ntf{cursor:pointer;transition:transform .15s}button.ntf:hover{transform:scale(1.012)}
+button.ntf,a.ntf{cursor:pointer;transition:transform .15s}a.ntf{text-decoration:none}button.ntf:hover,a.ntf:hover{transform:scale(1.012)}a.ntf:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 .nai{flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);overflow:hidden}.nai img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}.nai.nolg{background:var(--c,#8e8e93);box-shadow:none}.nai.nolg:after{content:attr(data-i)}
 .nbd{flex:1;min-width:0}.nbd b{display:block;font-size:15px;font-weight:600;line-height:1.25;letter-spacing:-.01em}.ntx{display:block;font-size:14px;line-height:1.3;color:rgba(0,0,0,.68);margin-top:1px}
 .ntm{flex:none;font-size:12.5px;color:rgba(60,60,67,.6);margin-top:1px;white-space:nowrap}
@@ -474,7 +474,7 @@ var DATA={
 var d=ist(),ds=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' at '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),sh=d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}),nl=$('nl');
 function sel(i){nl.querySelectorAll('.ni').forEach(function(b,j){b.classList.toggle('on',i===j)});$('np').innerHTML='<div class="dt2">'+ds+'</div><h3>'+N[i].k+'</h3>'+N[i].h}
 N.forEach(function(n,i){var b=document.createElement('button');b.className='ni';b.innerHTML='<b>'+n.k+'</b><span>'+sh+'  '+n.pv+'</span><em>▭ Notes</em>';b.onclick=function(){sel(i)};nl.appendChild(b)});sel(0);
-var NT=$('nt');DATA.impact.forEach(function(n,i){var b=document.createElement(n[4]?'button':'div');b.className='ntf';b.style.setProperty('--i',i);if(n[4]){b.dataset.k=n[4];b.setAttribute('aria-label',n[2]+'. Open case study');b.onclick=function(){op(n[4])}}var L=LOGOS[n[0]]||{src:'',i:n[0].charAt(0),c:'#8e8e93'};
+var NT=$('nt');DATA.impact.forEach(function(n,i){var direct=n[4]==='pricing',b=document.createElement(direct?'a':n[4]?'button':'div');b.className='ntf';b.style.setProperty('--i',i);if(n[4]){b.dataset.k=n[4];b.setAttribute('aria-label',n[2]+(direct?'. Read full case study':'. Open case study'));if(direct)b.href='./usage-pricing.html';else b.onclick=function(){op(n[4])}}var L=LOGOS[n[0]]||{src:'',i:n[0].charAt(0),c:'#8e8e93'};
 b.innerHTML='<span class="nai" data-i="'+L.i+'" style="--c:'+L.c+'"><img src="'+L.src+'" alt="" onerror="lgf(this)"></span><span class="nbd"><b>'+n[2]+'</b><span class="ntx">'+n[3]+'</span></span><span class="ntm">'+n[1]+(n[4]?' \u203a':'')+'</span>';NT.appendChild(b)})})();
 /* Spotify playlist link for the "Open in Spotify" caption */
 var SPOTIFY="https://open.spotify.com/playlist/4VNlPui1a98buUP1eCMfTW";
