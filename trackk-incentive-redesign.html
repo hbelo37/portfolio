@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trackk Incentive Redesign | Harsh Belose</title><meta name="description" content="How Harsh Belose redesigned Trackk’s signup incentives, wallet architecture and activation journey in January 2024."><meta property="og:type" content="article"><meta property="og:title" content="From incentive leakage to meaningful activation — Harsh Belose"><meta property="og:description" content="Trackk incentive redesign and unit economics case study"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem('hb_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<style>:root{--bg:#faf8f4;--card:#fff;--ink:#141414;--mute:#85817a;--line:rgba(20,20,20,.08);--sh:0 10px 34px rgba(60,50,30,.09);--hi:#e4572e;--folder:#cfe6fb;--folder2:#a9d0f5;--dkbg:#17171b;--ph1:#efe6d6;--ph2:#f7d9c8;--phc:#6b5f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--card:#1b1b1f;--ink:#f2f2f0;--mute:#8f8f98;--line:rgba(255,255,255,.09);--sh:0 12px 32px rgba(0,0,0,.45);--folder:#4a6f94;--folder2:#3a5877;--dkbg:#26262c;--hi:#ff7a4d;--ph1:#26231f;--ph2:#33261f;--phc:#b9ad98;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f11;--card:#1b1b1f;--ink:#f2f2f0;--mute:#8f8f98;--line:rgba(255,255,255,.09);--sh:0 12px 32px rgba(0,0,0,.45);--folder:#4a6f94;--folder2:#3a5877;--dkbg:#26262c;--hi:#ff7a4d;--ph1:#26231f;--ph2:#33261f;--phc:#b9ad98;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,sans-serif}
+a{color:inherit}button{font-family:inherit;color:inherit}
+/* Long-form case study: restrained editorial layout, native to the portfolio. */
+#ov.pricing-view .win{width:min(1270px,100%);height:min(92vh,930px)}
+#ov.pricing-view #wb{padding:25px clamp(24px,3vw,54px) 56px;scroll-behavior:smooth}
+.pricing-doc{--pd-green:#18834f;--pd-blue:#2563a8;--pd-soft:rgba(127,120,105,.075);max-width:900px;margin:auto;line-height:1.65}
+:root[data-theme="dark"] .pricing-doc{--pd-green:#6bd6a0;--pd-blue:#83afe0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pricing-doc{--pd-green:#6bd6a0;--pd-blue:#83afe0}}
+.pricing-doc p{max-width:none;color:var(--ink);line-height:1.7;font-size:15px;margin:0 0 15px}
+.pd-hero{padding:22px 0 10px;border-bottom:1px solid var(--line)}
+.pd-overline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:12px;font-weight:600}
+.pd-dot{width:4px;height:4px;background:var(--mute);border-radius:50%}.pd-status{margin-left:auto;color:var(--pd-green);background:rgba(23,140,80,.11);padding:4px 10px;border-radius:99px}
+.pricing-doc .pd-hero h3{font-size:clamp(36px,4.2vw,64px);line-height:1.04;letter-spacing:-.055em;margin:20px 0 16px;max-width:750px}
+.pricing-doc .pd-lead{font-size:19px;line-height:1.5;color:var(--mute);max-width:660px;margin-bottom:22px}
+.pd-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;gap:12px;margin:20px 0}
+.pd-facts small,.pd-facts b{display:block}.pd-facts small{font-size:12px;color:var(--mute)}.pd-facts b{font-size:14px;font-weight:650}
+.pd-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pd-metrics>div,.pd-final-metrics>div{background:var(--pd-soft);border:1px solid var(--line);border-radius:13px;padding:17px 19px}
+.pd-metrics strong,.pd-final-metrics strong{display:block;font-size:clamp(27px,3.25vw,38px);font-weight:750;color:var(--pd-green);letter-spacing:-.045em;line-height:1.12}
+.pd-metrics span,.pd-final-metrics span{display:block;font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
+.pricing-doc .pd-note,.pricing-doc .pd-caption{font-size:11px;color:var(--mute);line-height:1.5;margin:10px 0}
+.pd-toc{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;background:var(--card);border-bottom:1px solid var(--line);margin:0 0 12px;padding:10px 0;scrollbar-width:thin}
+.pd-toc button{border:0;background:transparent;color:var(--mute);font-size:12px;font-weight:600;padding:7px 10px;border-radius:7px;cursor:pointer;flex:none}
+.pd-toc button.on{background:var(--pd-soft);color:var(--ink);box-shadow:inset 0 -2px 0 var(--pd-blue)}
+.pricing-doc .pd-section{margin:0;padding:35px 0 28px;border-bottom:1px solid var(--line)}
+.pd-kicker{font-size:12px;color:var(--pd-blue);font-weight:700;letter-spacing:.035em;margin-bottom:7px}
+.pricing-doc .pd-section h4{font-size:clamp(25px,2.8vw,36px);line-height:1.13;letter-spacing:-.035em;margin:0 0 16px;max-width:740px}
+.pricing-doc h5{font-size:18px;margin:26px 0 12px;letter-spacing:-.02em}
+.pd-problems,.pd-risk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.pd-problems>div,.pd-risk-grid>div{padding:16px;border-radius:12px;background:var(--pd-soft);border:1px solid var(--line)}
+.pd-problems b,.pd-risk-grid b{display:block;font-size:15px;margin-bottom:5px;line-height:1.3}
+.pd-problems p,.pd-risk-grid p{font-size:13px;color:var(--mute);margin:0;line-height:1.55}
+.pd-glyph{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;font-size:20px;color:var(--pd-blue);background:rgba(68,128,190,.13);margin-bottom:14px}
+.pd-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pd-compare-card{padding:18px;background:var(--pd-soft);border:1px solid var(--line);border-radius:14px;min-width:0}
+.pd-compare-label{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:11px;font-weight:600}.pd-compare-label span{color:var(--ink)}
+.pd-seats,.pd-people{display:flex;justify-content:center;align-items:center;gap:12px;margin:23px 0 0;height:61px}.pd-seats>div{display:flex;flex-direction:column;align-items:center;gap:8px}.pd-seats i,.pd-people i{position:relative;display:block;background:#9ca3af;width:24px;height:19px;border-radius:8px 8px 4px 4px;margin-top:13px}.pd-seats i:before,.pd-people i:before{content:"";position:absolute;left:6px;top:-13px;width:12px;height:12px;border-radius:50%;background:inherit}.pd-seats small{font-size:10px;background:rgba(127,120,105,.15);padding:2px 7px;border-radius:4px;color:var(--mute)}
+.pd-compare-rule{height:30px;border-bottom:1px solid var(--line);margin-bottom:15px}
+.pd-people{gap:9px;height:37px; margin-top:20px}.pd-people i{background:var(--pd-green);width:17px;height:15px}.pd-people i:before{left:4px;width:9px;height:9px;top:-10px}
+.pd-connect{display:flex;justify-content:space-evenly;height:15px;margin:5px auto 0;max-width:155px}.pd-connect i{height:15px;border-left:1px solid var(--pd-green);opacity:.6}
+.pd-pool{color:var(--pd-green);text-align:center;border:1px solid rgba(28,141,80,.35);background:rgba(23,140,80,.08);border-radius:8px;padding:5px;font-size:12px;font-weight:650;margin:0 0 15px}
+.pd-compare-card b{font-size:15px}.pd-compare-card p{font-size:13px;color:var(--mute);margin:4px 0 0}
+.pd-architecture{margin:22px 0 0;background:var(--pd-soft);padding:20px;border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;align-items:center}
+.pd-arch-node{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:9px;width:min(100%,480px);font-size:14px;line-height:1.4}
+.pd-arch-node small{color:var(--mute);font-size:11px;margin-top:4px}.pd-arch-pool{background:rgba(56,126,205,.12);border-color:rgba(56,126,205,.3);color:var(--pd-blue)}
+.pd-flow{width:1px;height:20px;background:var(--mute);opacity:.65;position:relative}.pd-flow:after{content:"";width:5px;height:5px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);transform:rotate(45deg);position:absolute;bottom:1px;left:-2px}
+.pd-arch-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,480px)}.pd-three{grid-template-columns:repeat(3,minmax(0,1fr))}.pd-arch-row .pd-arch-node{width:100%;min-width:0;padding:9px 6px;font-size:12px}
+.pd-skus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px;margin:9px 0 4px}.pd-skus span{font-size:11px;line-height:1.3;border-radius:5px;background:var(--pd-soft);padding:6px 3px}
+.pd-architecture figcaption{font-size:11px;line-height:1.5;color:var(--mute);margin-top:16px;text-align:center}
+.pricing-doc .pd-decision-title{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:23px 0 7px}
+.pd-simulator{border:1px solid var(--line);border-radius:14px;background:var(--pd-soft);padding:20px;margin:16px 0}
+.pd-sim-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pd-sim-top small,.pd-sim-result small{font-size:12px;color:var(--mute);display:block}.pd-sim-top strong{font-size:30px;display:block;letter-spacing:-.04em}.pd-sim-top em{font-size:12px;color:var(--mute);font-style:normal;font-weight:500}.pd-tag{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.pd-bar,.pd-chart-track{height:8px;background:rgba(127,120,105,.17);border-radius:9px;overflow:hidden;margin:8px 0 16px}.pd-bar i,.pd-chart-track i{height:100%;display:block;border-radius:9px;background:var(--pd-blue);transition:width .17s}
+.pd-sim-controls{display:grid;gap:8px}.pd-sim-controls label{font-size:13px;display:flex;justify-content:space-between;gap:8px}.pd-sim-controls input{width:100%;accent-color:var(--pd-blue);margin:0 0 9px;cursor:pointer}
+.pd-sim-result{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);padding:11px 13px;border-radius:10px;border:1px solid var(--line);margin:8px 0 0}
+.pd-sim-result strong{font-size:27px;color:var(--pd-green);line-height:1.3}.pd-sim-result>span{font-size:11px;max-width:190px;text-align:right;color:var(--mute)}
+.pd-steps,.pd-dupe{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0;padding:12px;background:var(--pd-soft);border:1px solid var(--line);border-radius:12px}
+.pd-steps span,.pd-dupe div{flex:1;min-width:0;text-align:center;background:var(--card);border:1px solid var(--line);padding:9px 5px;border-radius:7px;font-size:12px;line-height:1.3}.pd-steps i,.pd-dupe>span{font-style:normal;color:var(--mute)}.pd-dupe small{display:block;color:var(--mute);font-size:11px;margin-top:3px;font-weight:400}
+.pd-workstreams{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:20px 0}.pd-workstreams>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.5fr);gap:14px;padding:12px 15px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45}.pd-workstreams>div:last-child{border:0}.pd-workstreams span{color:var(--mute)}
+.pd-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}.pd-timeline>div{border-top:2px solid var(--pd-blue);padding-top:14px;position:relative}.pd-timeline>div:before{content:"";width:8px;height:8px;background:var(--pd-blue);border-radius:50%;position:absolute;left:0;top:-5px}.pd-timeline time{display:block;font-size:12px;color:var(--pd-blue);font-weight:700}.pd-timeline b{display:block;font-size:14px;line-height:1.4;margin:4px 0}.pd-timeline p{font-size:12px;line-height:1.5;color:var(--mute)}
+.pd-impact-hero{display:flex;align-items:center;gap:20px;border:1px solid rgba(23,140,80,.24);border-radius:13px;background:rgba(23,140,80,.07);padding:20px;margin:20px 0}.pd-impact-hero>strong{font-size:clamp(32px,4vw,50px);line-height:1;letter-spacing:-.05em;flex:none;color:var(--pd-green)}.pd-impact-hero b{font-size:15px}.pd-impact-hero p{font-size:12px;color:var(--mute);line-height:1.5;margin:5px 0 0}
+.pd-impact-chart{border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin:15px 0}.pd-chart-row{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;align-items:center;gap:10px;margin-top:12px;font-size:13px}.pd-chart-track{height:19px;margin:0;border-radius:4px}.pd-chart-track i{background:#93979c;border-radius:4px}.pd-chart-track.pd-after i{background:var(--pd-green)}.pd-impact-chart small{color:var(--mute);font-size:11px;display:block;margin-top:10px}
+.pd-final-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pd-partners{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:17px 0}.pd-partners span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:7px;padding:5px 13px}.pd-partners p{font-size:13px;margin:0;color:var(--mute)}
+.pd-retro blockquote{border-left:3px solid var(--pd-blue);background:var(--pd-soft);margin:20px 0 0;padding:17px 20px;font-size:17px;font-weight:650;line-height:1.5;letter-spacing:-.02em}
+#ov .pricing-doc .pd-retro{border-bottom:0}
+@media(max-width:950px){.pd-problems,.pd-risk-grid{grid-template-columns:1fr}.pd-problems>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:3px 10px}.pd-glyph{grid-row:span 2;margin:0}.pd-problems p{grid-column:2}.pd-impact-hero{flex-wrap:wrap;gap:10px}}
+@media(max-width:700px){#ov.pricing-view .win{height:calc(100dvh - 28px)}#ov.pricing-view #wb{padding:15px 16px 40px}.pd-hero{padding-top:8px}.pd-facts{grid-template-columns:1fr 1fr}.pd-facts>div:last-child{grid-column:1/-1}.pd-compare{gap:8px}.pd-compare-card{padding:11px}.pd-seats,.pd-people{gap:6px}.pd-seats small{padding:2px 4px}.pd-compare-label{flex-direction:column;gap:1px}.pd-metrics>div,.pd-final-metrics>div{padding:12px}.pd-metrics strong,.pd-final-metrics strong{font-size:25px}.pd-metrics span,.pd-final-metrics span{font-size:11px}.pd-architecture{padding:12px}.pd-skus{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-steps,.pd-dupe{gap:5px;padding:8px;flex-wrap:wrap}.pd-steps span,.pd-dupe div{min-width:70px}.pd-timeline{grid-template-columns:1fr;gap:0}.pd-timeline>div{border-top:0;border-left:2px solid var(--pd-blue);padding:0 0 10px 15px}.pd-timeline>div:before{left:-5px;top:4px}.pd-workstreams>div{grid-template-columns:1fr;gap:2px}.pd-sim-result{align-items:flex-start}.pd-sim-result>span{max-width:120px}.pd-overline{font-size:11px}}
+@media(max-width:390px){.pd-compare{grid-template-columns:1fr}.pd-final-metrics{grid-template-columns:1fr}.pd-final-metrics>div{display:flex;align-items:center;gap:10px}.pd-final-metrics span{margin:0}}
+@media(prefers-reduced-motion:reduce){#ov.pricing-view #wb{scroll-behavior:auto}.pd-bar i,.pd-chart-track i{transition:none}}
+
+
+:root{--page-header:58px}
+body{background:var(--card)}
+html{scroll-padding-top:calc(var(--page-header) + 24px)}
+.cs-top{position:sticky;top:0;z-index:20;height:var(--page-header);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);background:var(--card);padding:0 clamp(16px,4vw,64px)}
+.cs-home{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}.cs-home:hover{color:var(--pd-blue,#2563a8)}
+.cs-top .cs-name{font-size:13px;color:var(--mute);text-align:center}.cs-theme{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:5px 9px;font-size:17px;cursor:pointer}
+.cs-layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,820px);gap:clamp(28px,5vw,84px);justify-content:center;align-items:start;padding:42px clamp(20px,4vw,56px) 80px}
+.cs-nav{position:sticky;top:calc(var(--page-header) + 35px);max-height:calc(100vh - var(--page-header) - 60px);overflow:auto;padding:4px 18px 12px 0}
+.cs-nav-title{font-size:12px;color:var(--mute);margin:0 0 10px;font-weight:600}
+.cs-nav a{display:block;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;line-height:1.3;padding:9px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0;transition:color .15s,background .15s}
+.cs-nav a:hover{color:var(--ink);background:rgba(127,120,105,.07)}.cs-nav a.on{color:var(--ink);border-left-color:#3678bb;background:rgba(56,126,205,.09);font-weight:650}
+.cs-nav .cs-nav-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:12px;color:var(--mute)}
+.cs-mobile-jump{display:none}
+.pricing-doc{width:100%;max-width:none;min-width:0}.pd-hero{padding-top:6px}.pricing-doc .pd-hero h3{font-size:clamp(41px,5vw,66px)}
+.pricing-doc .pd-section{scroll-margin-top:8px;padding:42px 0 34px}.pricing-doc p{font-size:16px}
+.pricing-doc .pd-section h4{font-size:clamp(26px,3vw,38px)}
+.pd-problems p,.pd-risk-grid p,.pd-compare-card p,.pd-timeline p,.pricing-doc .pd-note,.pricing-doc .pd-caption,.pd-impact-hero p,.pd-partners p{font-size:13px}
+.cs-footer{padding:32px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:13px}.cs-footer a{text-decoration:none;color:var(--ink);font-weight:600}
+@media(max-width:950px){.cs-layout{grid-template-columns:170px minmax(0,1fr);gap:26px}.cs-nav{padding-right:0}}
+@media(max-width:700px){:root{--page-header:52px}html{scroll-padding-top:110px}.cs-top{padding:0 14px}.cs-top .cs-name{display:none}.cs-layout{display:block;padding:20px 18px 44px}.cs-nav{display:none}.cs-mobile-jump{display:block;position:sticky;top:var(--page-header);z-index:10;padding:8px 18px;background:var(--card);border-bottom:1px solid var(--line)}.cs-mobile-jump select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:8px;font:inherit;font-size:14px}.pricing-doc .pd-section{padding:30px 0 25px}.pricing-doc .pd-hero h3{font-size:42px}.pricing-doc p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Case study workspace — shared desktop palette and translucent materials. */
+:root{--bg:#faf8f4;--ink:#141414;--mute:#6e6a64;--card:#fff;--surface:#fff;--group:#f4f2ee;--separator:rgba(20,20,20,.09);--line:var(--separator);--glass:rgba(250,248,244,.86);--paper:rgba(255,255,255,.92);--wash:rgba(239,230,214,.55);--ios-blue:#b64729;--page-header:64px;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0f0f11;--ink:#f2f2f0;--mute:#a3a3aa;--card:#1b1b1f;--surface:#29292e;--group:#222226;--separator:rgba(255,255,255,.10);--glass:rgba(27,27,31,.84);--paper:rgba(27,27,31,.94);--wash:rgba(51,38,31,.42);--ios-blue:#ff946e;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--ink:#f2f2f0;--mute:#a3a3aa;--card:#1b1b1f;--surface:#29292e;--group:#222226;--separator:rgba(255,255,255,.10);--glass:rgba(27,27,31,.84);--paper:rgba(27,27,31,.94);--wash:rgba(51,38,31,.42);--ios-blue:#ff946e;color-scheme:dark}}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter Tight',system-ui,sans-serif;background:radial-gradient(ellipse at 10% 0%,var(--wash),transparent 56%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.cs-top{background:var(--glass);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);border-color:var(--separator);box-shadow:0 1px 8px #00000008;padding:0 clamp(16px,3vw,52px)}
+.cs-home{color:var(--ios-blue);background:var(--paper);border:1px solid var(--separator);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600;transition:background .15s}.cs-home:hover{background:var(--surface);color:var(--ios-blue)}
+.cs-top .cs-name{color:var(--ink);font-weight:600;font-size:13px;letter-spacing:-.01em}
+.cs-theme{background:var(--paper);border:1px solid var(--separator);border-radius:11px;width:36px;height:36px;display:grid;place-items:center;color:var(--ink);font-size:18px}
+.cs-layout{max-width:1410px;grid-template-columns:224px minmax(0,990px);gap:clamp(18px,2.5vw,36px);padding:30px clamp(18px,3.4vw,48px) 60px}
+.cs-nav{top:calc(var(--page-header) + 30px);max-height:calc(100vh - var(--page-header) - 50px);padding:20px 12px;background:var(--glass);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);border:1px solid var(--separator);border-radius:20px;box-shadow:var(--sh)}
+.cs-nav-title{padding:0 11px;font-size:12px;font-weight:650;margin-bottom:12px;color:var(--mute)}
+.cs-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:2px 0;border:0;border-radius:10px;font-size:13px;font-weight:500;color:var(--ink);position:relative;transition:background .15s,color .15s}
+.cs-nav a:before{content:"";width:5px;height:5px;border:1px solid var(--mute);border-radius:50%;flex:none;opacity:.55}
+.cs-nav a:hover{background:var(--paper)}.cs-nav a.on{background:var(--surface);color:var(--ios-blue);font-weight:650;box-shadow:0 2px 8px #0000000d}.cs-nav a.on:before{background:var(--ios-blue);border-color:var(--ios-blue);opacity:1}
+.cs-nav .cs-nav-foot{padding:15px 11px 0;margin:16px 0 0;border-color:var(--separator);font-size:11px;line-height:1.5}
+.cs-layout main{min-width:0;background:var(--paper);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--sh);overflow:clip;padding:0 clamp(28px,4.2vw,66px);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.pricing-doc{--pd-blue:var(--ios-blue);--pd-green:#167451;--pd-soft:var(--group);max-width:900px}
+:root[data-theme="dark"] .pricing-doc{--pd-green:#81dbaf}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pricing-doc{--pd-green:#81dbaf}}
+.pd-hero{padding:36px 0 27px;position:relative}
+.pd-hero-intro{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,25%);align-items:center;gap:20px;margin:0 0 24px}
+.pd-avatar-art{height:100%;min-height:180px;position:relative;display:grid;place-items:center;isolation:isolate}
+.pd-avatar-art:before{content:"";position:absolute;inset:9% 0 5%;border-radius:42%;background:radial-gradient(ellipse at 45% 28%,var(--surface),var(--wash) 65%,transparent 72%);z-index:-1}
+.pd-avatar-art img{width:100%;max-width:228px;display:block;height:auto;filter:drop-shadow(0 12px 12px #00000020)}
+.pd-avatar-row{display:flex;align-items:center;gap:8px;margin:0 0 20px}
+.pd-avatar-row b{font-size:14px;display:block;font-weight:650;line-height:1.3}.pd-avatar-row small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.pd-overline{font-size:12px;gap:8px}.pd-status{margin-left:0;font-size:11px;padding:3px 9px}
+.pricing-doc .pd-hero h3{font-size:clamp(39px,4.6vw,65px);line-height:1.05;letter-spacing:-.057em;margin:16px 0;color:var(--ink)}
+.pricing-doc .pd-lead{font-size:17px;line-height:1.55;margin:0;color:var(--mute)}
+.pd-facts{background:var(--group);border:1px solid var(--separator);border-radius:15px;padding:15px 18px;margin:0 0 16px;gap:14px}
+.pd-facts>div+div{border-left:1px solid var(--separator);padding-left:14px}
+.pd-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pd-metrics>div,.pd-final-metrics>div{background:linear-gradient(145deg,var(--surface),var(--group));border:1px solid var(--separator);border-radius:16px;padding:21px 22px;box-shadow:0 2px 8px #00000006}
+.pd-metrics strong,.pd-final-metrics strong{font-size:clamp(27px,3.4vw,40px);font-weight:680;letter-spacing:-.055em}
+.pd-metrics>div:first-child{background:linear-gradient(140deg,var(--wash),var(--surface));border-color:color-mix(in srgb,var(--ios-blue) 18%,var(--separator))}
+.pricing-doc .pd-section{padding:48px 0 40px}
+.pd-kicker{font-size:12px;font-weight:650;letter-spacing:.015em;color:var(--ios-blue);margin:0 0 9px}
+.pricing-doc .pd-section h4{letter-spacing:-.04em;line-height:1.17;max-width:710px}
+.pricing-doc p{line-height:1.75}
+.pd-problems>div,.pd-risk-grid>div,.pd-compare-card,.pd-architecture,.pd-simulator,.pd-impact-chart,.pd-workstreams{border:1px solid var(--separator);border-radius:16px;background:var(--group)}
+.pd-problems>div,.pd-risk-grid>div{padding:19px;display:block}.pd-problems b,.pd-risk-grid b{margin-bottom:8px}
+.pd-compare-card,.pd-architecture,.pd-simulator,.pd-impact-chart{padding:22px}
+.pd-compare-card.pd-next{background:linear-gradient(145deg,var(--wash),var(--group));border-color:color-mix(in srgb,var(--ios-blue) 20%,var(--separator))}
+.pd-arch-node,.pd-steps span,.pd-dupe div,.pd-sim-result{background:var(--surface);border-color:var(--separator);border-radius:11px}
+.pd-arch-pool{color:var(--ios-blue);background:color-mix(in srgb,var(--ios-blue) 10%,var(--surface));border-color:color-mix(in srgb,var(--ios-blue) 25%,transparent)}
+.pd-skus span{background:var(--group);border-radius:7px}
+.pd-sim-controls input{appearance:none;-webkit-appearance:none;height:5px;border-radius:5px;background:color-mix(in srgb,var(--ios-blue) 35%,var(--group));margin:8px 0 18px;accent-color:var(--ios-blue)}
+.pd-sim-controls input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0003;border:1px solid #0001}
+.pd-sim-controls input::-moz-range-thumb{width:23px;height:23px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0003}
+.pd-sim-controls input:focus-visible{outline:2px solid var(--ios-blue);outline-offset:5px}
+.pd-steps,.pd-dupe{background:var(--group);border-color:var(--separator);border-radius:15px}
+.pd-workstreams>div{border-color:var(--separator)}.pd-impact-hero{border-radius:16px}.pd-chart-track,.pd-chart-track i{border-radius:7px}
+.pd-retro blockquote{border-radius:0 15px 15px 0;background:var(--group);border-color:var(--ios-blue)}
+.cs-footer{padding:26px 0}.cs-footer a{color:var(--ios-blue)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--ios-blue);outline-offset:3px}
+@media(max-width:1000px){.cs-layout{grid-template-columns:180px minmax(0,1fr);gap:18px;padding:22px 20px 50px}.cs-layout main{padding:0 28px}.cs-nav{top:calc(var(--page-header) + 22px)}.pd-hero-intro{grid-template-columns:minmax(0,1fr) minmax(100px,25%);gap:10px}.pd-hero{padding-top:28px}}
+@media(max-width:700px){:root{--page-header:52px}html{scroll-padding-top:112px}.cs-nav{display:none}.cs-layout{display:block;padding:14px 10px 40px}.cs-layout main{padding:0 19px;border-radius:18px}.cs-mobile-jump{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--separator)}.cs-mobile-jump select{border:1px solid var(--separator);background:var(--paper);border-radius:10px}.pd-hero-intro{grid-template-columns:minmax(0,1fr) 96px;gap:6px;align-items:start}.pd-avatar-art{height:120px;min-height:0;align-self:center}.pricing-doc .pd-hero h3{font-size:clamp(31px,8.2vw,45px)}.pricing-doc .pd-lead{font-size:15px}.pd-facts{padding:12px;gap:9px}.pd-facts>div+div{padding-left:9px}.pd-facts b{font-size:12px}.pd-metrics>div,.pd-final-metrics>div{padding:14px}.pricing-doc .pd-section{padding:34px 0 29px}.pd-compare-card,.pd-architecture,.pd-simulator,.pd-impact-chart{padding:15px}.pd-avatar-row{margin-bottom:12px}.pd-status{margin-left:0}}
+@media(max-width:390px){.pd-hero-intro{grid-template-columns:minmax(0,1fr) 76px;gap:5px}.pd-avatar-art{height:94px}.pricing-doc .pd-hero h3{font-size:30px}.pd-facts{grid-template-columns:1fr}.pd-facts>div+div{border-left:0;padding-left:0;border-top:1px solid var(--separator);padding-top:8px}}
+
+
+/* System-style stroke symbols, with the desktop's restrained accent. */
+.pd-symbol{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;color:var(--ios-blue);vertical-align:middle}
+.pd-symbol svg{display:block;width:100%;height:100%}
+.cs-nav a:before{display:none}.cs-nav a{gap:10px;padding:9px 10px}.cs-nav .pd-symbol{width:18px;height:18px;color:var(--mute)}.cs-nav a.on .pd-symbol{color:var(--ios-blue)}
+.pd-hero-intro{display:block;max-width:760px}.pd-hero-intro .pd-lead{max-width:680px}
+.pd-kicker{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ios-blue)}.pd-kicker .pd-symbol{width:33px;height:33px;border-radius:10px;background:var(--group);padding:7px}
+.pd-metrics>div,.pd-final-metrics>div{position:relative;padding-right:56px}
+.pd-metrics>div .pd-symbol,.pd-final-metrics>div .pd-symbol{position:absolute;top:17px;right:16px;width:30px;height:30px;display:grid;place-items:center;padding:6px;border:1px solid var(--separator);border-radius:9px;background:var(--surface);color:var(--ios-blue);margin:0}
+.pd-problems .pd-symbol{display:grid;place-items:center;width:36px;height:36px;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--separator);margin-bottom:12px}
+@media(max-width:700px){.pd-hero-intro{display:block}.pricing-doc .pd-hero h3{font-size:clamp(36px,9vw,52px)}.pd-metrics>div,.pd-final-metrics>div{padding-right:14px;padding-top:44px}.pd-metrics>div .pd-symbol,.pd-final-metrics>div .pd-symbol{top:9px;right:10px;width:26px;height:26px;padding:4px}}
+@media(max-width:390px){.pd-final-metrics>div{padding:14px 46px 14px 14px}.pd-final-metrics>div .pd-symbol{top:50%;transform:translateY(-50%)}}
+
+/* Shared portfolio workspace navigation. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:portfolio-fade-out .20s ease both}
+  ::view-transition-new(root){animation:portfolio-fade-in .24s ease both}
+  ::view-transition-group(portfolio-menu){animation-duration:.24s}
+  @keyframes portfolio-fade-out{from{opacity:1}to{opacity:0}}
+  @keyframes portfolio-fade-in{from{opacity:0}to{opacity:1}}
+  @supports not (view-transition-name:root){body{animation:portfolio-fade-in .18s ease both}}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(portfolio-menu){animation-duration:.001s!important}}
+
+/* The same menu bar and workspace palette as the desktop. */
+:root{--page-header:48px}
+body{background:var(--bg);font-family:"Inter Tight",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+.cs-top{view-transition-name:portfolio-menu;padding:0 28px;gap:22px;height:var(--page-header);background:var(--bg);box-shadow:none;border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start}
+.cs-home{display:flex;align-items:center;gap:12px;color:var(--ink);padding:0;border:0;background:none;border-radius:6px;font-weight:500;font-size:15px}
+.cs-home b{font-size:16px;font-weight:700}.cs-home:hover{background:none;color:var(--ios-blue)}
+.cs-home small{font-size:13px;color:var(--mute);font-weight:500}
+.cs-top .cs-name{font-size:14px;font-weight:500;color:var(--mute);text-align:left}
+.cs-theme{margin-left:auto;width:30px;height:30px;background:none;border:0;border-radius:8px;font-size:16px}
+.cs-theme:hover{background:var(--group)}
+.cs-nav{border-radius:22px}.cs-layout main{border-radius:28px}
+.cs-footer a{color:var(--ink)}.cs-footer a:hover{color:var(--ios-blue)}
+@media(max-width:700px){:root{--page-header:48px}.cs-top{padding:0 16px;gap:14px}.cs-top .cs-name{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs-home{gap:7px;font-size:14px;flex:none}.cs-home small{font-size:12px}.cs-layout main{border-radius:20px}}
+@media(max-width:370px){.cs-top .cs-name{max-width:120px}}
+
+/* Trackk: original wallet, incentive comparison and journey visualizations. */
+.track-doc .tk-context{display:flex;gap:12px;align-items:flex-start;background:var(--group);padding:14px 16px;border:1px solid var(--separator);border-radius:12px;margin:17px 0 0}.tk-context>span{flex:none}.track-doc .tk-context p{font-size:12px;line-height:1.6;margin:0;color:var(--mute)}.tk-context b{color:var(--ink)}
+.tk-flowboard,.tk-wallet-board,.tk-journey,.tk-result-board{background:var(--group);border:1px solid var(--separator);border-radius:18px;padding:20px;margin:22px 0}
+.tk-flow-heading,.tk-wallet-heading{display:flex;gap:8px;justify-content:space-between;align-items:baseline;margin-bottom:20px}.tk-flow-heading small,.tk-wallet-heading small{color:var(--mute);font-size:11px}
+.tk-flow{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;gap:7px;align-items:center}.tk-flow>div{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:14px 8px;background:var(--surface);border:1px solid var(--separator);border-radius:13px;min-height:122px;justify-content:center}.tk-flow b{font-size:13px;line-height:1.25}.tk-flow small{font-size:11px;color:var(--mute);line-height:1.3;margin-top:5px}.tk-flow>i{font-style:normal;color:var(--mute);text-align:center}.tk-flow-icon{display:block;margin-bottom:10px}.tk-flow-icon .pd-symbol{display:grid;place-items:center;width:34px;height:34px;padding:8px;border-radius:10px;background:var(--group)}.tk-flow .tk-leak{border-color:color-mix(in srgb,var(--ios-blue) 35%,var(--separator))}.tk-flow-alert{font-size:12px;margin-top:13px;color:var(--mute)}.tk-flow-alert b{color:var(--ios-blue)}
+.track-doc .pd-problems .pd-symbol{margin-bottom:12px}
+.tk-alternatives{border:1px solid var(--separator);border-radius:16px;overflow:hidden;margin:22px 0;background:var(--group)}.tk-alternatives>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:14px 18px;border-bottom:1px solid var(--separator);font-size:13px;line-height:1.45}.tk-alternatives>div:last-child{border:0}.tk-alternatives span{color:var(--mute)}.tk-alternatives .tk-chosen{background:color-mix(in srgb,var(--pd-green) 8%,var(--surface));color:var(--pd-green)}
+.tk-money{font-size:clamp(35px,5vw,53px);font-weight:700;letter-spacing:-.06em;margin:18px 0 2px;line-height:1.05}.tk-amount-bar{background:var(--separator);border-radius:7px;height:12px;margin:12px 0 16px;overflow:hidden}.tk-amount-bar i{height:100%;display:block;border-radius:7px;background:var(--mute)}.pd-next .tk-amount-bar i,.tk-result .tk-amount-bar i{background:var(--pd-green)}.pd-next .tk-money{color:var(--pd-green)}
+.tk-wallet-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.tk-wallet-lane{min-width:0;display:flex;flex-direction:column;align-items:stretch}.tk-wallet-source,.tk-wallet-rule{background:var(--surface);border:1px solid var(--separator);border-radius:10px;text-align:center;padding:13px 8px;font-size:12px;line-height:1.45;min-height:60px;display:flex;flex-direction:column;justify-content:center}.tk-down{text-align:center;color:var(--mute);padding:5px}.tk-wallet{min-height:115px;padding:16px;border-radius:15px;border:1px solid var(--separator);display:flex;align-items:flex-start;gap:10px;background:var(--surface)}.tk-wallet .pd-symbol{width:30px;height:30px;padding:5px;border-radius:8px;background:var(--group)}.tk-bonus{border-color:color-mix(in srgb,var(--ios-blue) 30%,var(--separator))}.tk-app{border-color:color-mix(in srgb,var(--pd-green) 30%,var(--separator))}.tk-app .pd-symbol{color:var(--pd-green)}.tk-wallet small,.tk-wallet span,.tk-wallet-rule small{display:block;color:var(--mute);font-size:11px;line-height:1.35}.tk-wallet strong{display:block;font-size:clamp(15px,2vw,22px);letter-spacing:-.035em;line-height:1.2;margin:5px 0}.tk-wallet-board figcaption{font-size:11px;text-align:center;color:var(--mute);margin-top:16px;line-height:1.5}
+.tk-journey{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tk-step{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--separator);border-radius:12px;padding:16px}.tk-step>span{flex:none;width:26px;height:26px;display:grid;place-items:center;font-size:12px;font-weight:650;background:var(--group);color:var(--ios-blue);border-radius:50%}.tk-step b{font-size:14px}.track-doc .tk-step p{font-size:12px;color:var(--mute);line-height:1.55;margin:5px 0 0}.tk-return{grid-column:1/-1;font-size:12px;color:var(--mute);padding:8px 3px 0}.tk-return b{color:var(--ink)}
+.tk-result-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px}.tk-result{min-width:0;padding:17px 14px;background:var(--surface);border:1px solid var(--separator);border-radius:13px}.tk-result small,.tk-result span{display:block;font-size:12px;line-height:1.4;color:var(--mute)}.tk-result strong{display:block;font-size:clamp(21px,3vw,30px);font-weight:700;color:var(--pd-green);letter-spacing:-.04em;margin:8px 0}.tk-result .tk-amount-bar{margin:9px 0;height:8px}
+@media(max-width:960px){.tk-wallet{padding:12px;gap:7px}.tk-wallet .pd-symbol{width:25px;height:25px}.tk-result-board{gap:8px;padding:10px}.tk-result{padding:13px 10px}}
+@media(max-width:700px){.tk-flowboard,.tk-wallet-board,.tk-journey{padding:13px}.tk-flow{grid-template-columns:1fr;gap:4px}.tk-flow>div{min-height:0;padding:12px}.tk-flow>i{transform:rotate(90deg)}.tk-flow-heading,.tk-wallet-heading{display:block;margin-bottom:13px}.tk-flow-heading small,.tk-wallet-heading small{display:block}.tk-wallet-columns{gap:8px}.tk-wallet{min-height:110px;display:block;text-align:center}.tk-wallet .pd-symbol{margin:0 auto 6px}.tk-wallet-source,.tk-wallet-rule{padding:10px 6px;font-size:11px;min-height:65px}.tk-alternatives>div{grid-template-columns:1fr;gap:5px;padding:12px 14px}.tk-journey,.tk-result-board{grid-template-columns:1fr}.track-doc .pd-metrics>div{min-height:110px}.tk-result{padding:14px}}
+</style></head><body>
+<header class="cs-top"><a href="./" class="cs-home" data-desktop><b>HB</b><small aria-hidden="true">‹</small><span>Desktop</span></a><span class="cs-name">Trackk · Incentive Redesign</span><button class="cs-theme" id="cs-theme" aria-label="Toggle color theme">◐</button></header>
+<div class="cs-mobile-jump"><label for="cs-jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Jump to section</label><select id="cs-jump" aria-label="Jump to section"><option value="pd-overview">Overview</option><option value="pd-problem">Problem</option><option value="pd-strategy">Strategy</option><option value="pd-system">Wallet architecture</option><option value="pd-decisions">Onboarding</option><option value="pd-risk">Risk</option><option value="pd-execution">Execution</option><option value="pd-impact">Impact</option><option value="pd-retro">Learnings</option></select></div>
+<div class="cs-layout"><aside class="cs-nav" aria-label="Case study navigation"><p class="cs-nav-title">On this page</p><a href="#pd-overview" class="on" aria-current="location"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>Overview</span></a><a href="#pd-problem"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.5 4.5"/></svg></span><span>Problem</span></a><a href="#pd-strategy"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span><span>Strategy</span></a><a href="#pd-system"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><span>Wallet architecture</span></a><a href="#pd-decisions"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.5 16c0-2-2.5-3-2.5-6a6 6 0 1 1 12 0c0 3-2.5 4-2.5 6M9 17h6M10 20h4"/></svg></span><span>Onboarding</span></a><a href="#pd-risk"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.5 4.5a1.7 1.7 0 0 1 3 0l7.4 13a1.7 1.7 0 0 1-1.5 2.5H4.6a1.7 1.7 0 0 1-1.5-2.5Z"/><path d="M12 9v4.5M12 16.5h.01"/></svg></span><span>Risk</span></a><a href="#pd-execution"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 9h16M8 3v4M16 3v4m-7 8 2 2 4-4"/></svg></span><span>Execution</span></a><a href="#pd-impact"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4v16h16M8 15l4-5 3 2 5-6M16 6h4v4"/></svg></span><span>Impact</span></a><a href="#pd-retro"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14"/></svg></span><span>Learnings</span></a><p class="cs-nav-foot">Trackk · Pricing &amp; monetization</p></aside><main>
+<article class="pricing-doc track-doc">
+<header class="pd-hero" id="pd-overview">
+  <div class="pd-hero-intro"><div><div class="pd-avatar-row"><div><b>Harsh Belose</b><small>Associate Product Manager · Trackk</small></div></div>
+  <div class="pd-overline"><span>Trackk</span><span class="pd-dot"></span><span>Growth &amp; unit economics</span><span class="pd-status">Shipped · 2024</span></div>
+  <h3>From incentive leakage<br>to meaningful activation.</h3>
+  <p class="pd-lead">Redesigning signup incentives, wallet architecture and first-time onboarding to reduce wasted acquisition spend and help users understand the product before deciding whether to participate.</p></div></div>
+  <div class="pd-facts"><div><small>Role</small><b>Associate Product Manager</b></div><div><small>Discovery &amp; delivery</small><b>January 2024</b></div><div><small>Launch</small><b>End of January 2024</b></div></div>
+  <div class="pd-metrics"><div><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4v16h16M8 15l4-5 3 2 5-6M16 6h4v4"/></svg></span><strong>50%</strong><span>Lower signup incentive per user</span></div><div><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><strong>40%+</strong><span>Reduction in incentive leakage</span></div><div><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span><strong>~30%</strong><span>Increase in first-contest participation</span></div><div><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Stable</strong><span>Signup conversion</span></div></div>
+  <p class="pd-note">Outcomes observed over approximately 2–3 months after launch. The 50% figure is the change in the signup incentive amount, not a measured 50% reduction in total CAC.</p>
+  <div class="tk-context"><span><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span></span><p><b>Historical project.</b> Trackk was a stock-fantasy platform with real-money contests. This case study describes work completed in early 2024, not a current offering or a recommendation to participate.</p></div>
+</header>
+
+<section class="pd-section" id="pd-problem">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.5 4.5"/></svg></span>Problem & discovery</div><h4>We were paying for signups, not activation.</h4>
+  <p>The platform credited ₹50 to every new user immediately after signup. A significant share of users claimed the bonus and withdrew it before experiencing a contest. Acquisition spend was not translating into meaningful engagement or revenue, and many users were reluctant to deposit their own money.</p>
+  <p>I identified the problem by analyzing withdrawals immediately after signup, bonus usage versus gameplay, signup-to-first-contest conversion, repeat participation, retention and acquisition spend relative to revenue.</p>
+  <div class="tk-flowboard"><div class="tk-flow-heading"><b>The original acquisition journey</b><small>Observed qualitative funnel</small></div><div class="tk-flow"><div><span class="tk-flow-icon"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span></span><b>Signup</b><small>New user</small></div><i aria-hidden="true">→</i><div><span class="tk-flow-icon"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span></span><b>₹50 cash bonus</b><small>Credited instantly</small></div><i aria-hidden="true">→</i><div class="tk-leak"><span class="tk-flow-icon"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.5 4.5a1.7 1.7 0 0 1 3 0l7.4 13a1.7 1.7 0 0 1-1.5 2.5H4.6a1.7 1.7 0 0 1-1.5-2.5Z"/><path d="M12 9v4.5M12 16.5h.01"/></svg></span></span><b>Withdrawal</b><small>Before first contest</small></div></div><div class="tk-flow-alert"><b>Leakage:</b> the product paid users who never reached its core experience.</div></div>
+  <div class="pd-problems"><div><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.5 4.5"/></svg></span><b>Low-intent acquisition</b><p>The bonus attracted users interested in the payout rather than the core product.</p></div><div><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span><b>Activation gap</b><p>Limited guidance between signup and the first contest left users without a clear next step.</p></div><div><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4v16h16M8 15l4-5 3 2 5-6M16 6h4v4"/></svg></span><b>Unsustainable economics</b><p>Acquisition spending did not consistently produce engagement or revenue.</p></div></div>
+</section>
+
+<section class="pd-section" id="pd-strategy">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span>Product strategy</div><h4>Keep signup simple. Separate incentive value from cash.</h4>
+  <p>Working with the founders, I evaluated multiple ways to adjust the incentive. Removing rewards or requiring an immediate deposit risked creating onboarding friction. Delaying the bonus would weaken the immediate value proposition. Changing onboarding alone would leave the wallet loophole intact.</p>
+  <div class="tk-alternatives">
+    <div><b>Remove the bonus</b><span>Rejected: potential signup conversion risk.</span></div>
+    <div><b>Reward after contest completion</b><span>Rejected: no immediate promotional value.</span></div>
+    <div><b>Require a minimum deposit</b><span>Rejected: additional financial commitment before understanding the product.</span></div>
+    <div><b>Restrict withdrawals / improve onboarding only</b><span>Considered: neither alone fully addressed the original structural problem.</span></div>
+    <div class="tk-chosen"><b>₹25 instant promotional credit + dual wallet</b><span>Selected: preserved straightforward signup while separating promotional and withdrawable funds.</span></div>
+  </div>
+  <div class="pd-compare tk-incentive">
+    <div class="pd-compare-card"><div class="pd-compare-label">Before <span>Original incentive</span></div><div class="tk-money">₹50</div><div class="tk-amount-bar"><i style="width:100%"></i></div><b>Withdrawable signup bonus</b><p>Promotional funds could be withdrawn without a contest.</p></div>
+    <div class="pd-compare-card pd-next"><div class="pd-compare-label">After <span>Redesigned incentive</span></div><div class="tk-money">₹25</div><div class="tk-amount-bar"><i style="width:50%"></i></div><b>Non-withdrawable promotional credit</b><p>Credited instantly, with usage restrictions made visible to users.</p></div>
+  </div>
+  <p class="pd-caption">The signup incentive was halved. This is the direct change in the amount offered, not the overall acquisition cost per user.</p>
+</section>
+
+<section class="pd-section" id="pd-system">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span>Wallet architecture</div><h4>Two balances, two distinct purposes.</h4>
+  <p>I defined a dual-wallet model to separate promotional credits from eligible withdrawable funds. The distinction was reflected in both the business logic and the user interface. Users could see both balances separately and were informed about promotional restrictions.</p>
+  <figure class="tk-wallet-board">
+    <div class="tk-wallet-heading"><b>Fund classification and permitted actions</b><small>Conceptual product architecture</small></div>
+    <div class="tk-wallet-columns">
+      <div class="tk-wallet-lane"><div class="tk-wallet-source">Signup bonus &amp; promotional rewards</div><span class="tk-down" aria-hidden="true">↓</span><div class="tk-wallet tk-bonus"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><div><small>Promotional funds</small><strong>Bonus Wallet</strong><span>Non-withdrawable credits</span></div></div><span class="tk-down" aria-hidden="true">↓</span><div class="tk-wallet-rule"><b>Contest entry only</b><small>Cannot be withdrawn</small></div></div>
+      <div class="tk-wallet-lane"><div class="tk-wallet-source">User deposits &amp; legitimate contest winnings</div><span class="tk-down" aria-hidden="true">↓</span><div class="tk-wallet tk-app"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><div><small>Eligible funds</small><strong>App Wallet</strong><span>Separate cash balance</span></div></div><span class="tk-down" aria-hidden="true">↓</span><div class="tk-wallet-rule"><b>Eligible withdrawals</b><small>Subject to applicable rules</small></div></div>
+    </div>
+    <figcaption>Illustration of the intended product rules, not an actual screenshot or transaction ledger.</figcaption>
+  </figure>
+  <div class="pd-workstreams"><div><b>Fund classification</b><span>All promotional credits entered the Bonus Wallet; deposits and legitimate winnings entered the App Wallet.</span></div><div><b>Withdrawal controls</b><span>Promotional funds were strictly non-withdrawable; eligible cash withdrawals remained available.</span></div><div><b>Customer-facing clarity</b><span>Separate balances and explicit restrictions helped set expectations.</span></div></div>
+</section>
+
+<section class="pd-section" id="pd-decisions">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.5 16c0-2-2.5-3-2.5-6a6 6 0 1 1 12 0c0 3-2.5 4-2.5 6M9 17h6M10 20h4"/></svg></span>Onboarding & product decisions</div><h4>Introduce the core experience without making it compulsory.</h4>
+  <p>I redesigned the first-time journey with designers and created prototypes to help explain the product immediately after signup. Users received a guided prompt, could skip it, and were shown guidance again if they had not completed their first contest. The backend tracked participation rather than treating signup as activation.</p>
+  <div class="tk-journey">
+    <div class="tk-step"><span>1</span><div><b>Instant credit</b><p>₹25 promotional balance with clear restrictions.</p></div></div>
+    <div class="tk-step"><span>2</span><div><b>Optional walkthrough</b><p>Explain selecting stocks and understanding the contest rules.</p></div></div>
+    <div class="tk-step"><span>3</span><div><b>Introductory contest</b><p>One-time, separate environment using promotional credits, without requiring a personal deposit.</p></div></div>
+    <div class="tk-step"><span>4</span><div><b>Completion</b><p>Guided onboarding ends after the first contest; users retain the choice to stop.</p></div></div>
+    <div class="tk-return"><b>Skip path:</b> users could leave the guidance at any point; the prompt could resurface while first-contest participation remained incomplete.</div>
+  </div>
+  <h5>Introductory contest: the fairness trade-off</h5>
+  <p>The first-time environment included simulated participants in a separate matchmaking pool. It was a one-time introductory experience funded by promotional credits, rather than user deposits. That design needed particularly careful consideration of competitive fairness and disclosure. In retrospect, the simulated nature of the experience should have been made unmistakably clear to users.</p>
+</section>
+
+<section class="pd-section" id="pd-risk">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.5 4.5a1.7 1.7 0 0 1 3 0l7.4 13a1.7 1.7 0 0 1-1.5 2.5H4.6a1.7 1.7 0 0 1-1.5-2.5Z"/><path d="M12 9v4.5M12 16.5h.01"/></svg></span>Trade-offs & risk</div><h4>Improve economics without compromising user trust.</h4>
+  <p>The solution needed to balance acquisition conversion, genuine engagement, engineering feasibility and the risks associated with a real-money product.</p>
+  <div class="pd-risk-grid"><div><b>Acquisition risk</b><p>Reducing the incentive might affect conversion; signup was monitored after launch.</p></div><div><b>Wallet clarity</b><p>Promotional and eligible cash balances needed distinct, understandable rules.</p></div><div><b>Fairness &amp; trust</b><p>Simulated introductory experiences raise disclosure and competitive integrity concerns.</p></div></div>
+  <p>Other challenges included separating genuine engagement from bonus-funded activity and managing implementation complexity within a startup team. The product change did not remove the need for rigorous independent risk and regulatory assessment.</p>
+</section>
+
+<section class="pd-section" id="pd-execution">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 9h16M8 3v4M16 3v4m-7 8 2 2 4-4"/></svg></span>Execution & ownership</div><h4>From discovery to launch within January.</h4>
+  <p>As Associate Product Manager, I identified the incentive leakage problem, analyzed the acquisition and activation funnel, defined the redesign with founders, owned the wallet business logic and designed the first-time experience. I collaborated with designers and engineers, created wireframes and prototypes, and validated implementation through testing and edge cases.</p>
+  <div class="pd-timeline"><div><time>January 2024</time><b>Discovery &amp; strategy</b><p>Analyzed withdrawal and participation behaviour; evaluated alternatives with founders.</p></div><div><time>January 2024</time><b>Design &amp; delivery</b><p>Defined the dual-wallet rules, prototyped onboarding and validated technical feasibility.</p></div><div><time>End of January 2024</time><b>Launch</b><p>Released the redesigned experience to all new users simultaneously.</p></div></div>
+  <div class="pd-workstreams"><div><b>Product strategy</b><span>Incentive reduction, wallet separation and activation approach.</span></div><div><b>Product design</b><span>Wireframes, prototypes, guided journey and wallet balances.</span></div><div><b>Engineering collaboration</b><span>Business rules, feasibility, transaction and onboarding edge cases.</span></div><div><b>Post-launch measurement</b><span>Tracked activation, leakage and commercial signals over the following 2–3 months.</span></div></div>
+</section>
+
+<section class="pd-section" id="pd-impact">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4v16h16M8 15l4-5 3 2 5-6M16 6h4v4"/></svg></span>Measured impact</div><h4>Less leakage. Better first-contest participation.</h4>
+  <div class="pd-impact-hero"><strong>40%+</strong><div><b>Reduction in incentive leakage</b><p>Measured over approximately 2–3 months after launch.</p></div></div>
+  <div class="tk-result-board"><div class="tk-result"><small>Signup incentive per user</small><strong>₹50 → ₹25</strong><div class="tk-amount-bar"><i style="width:50%"></i></div><span>50% lower than the original incentive</span></div><div class="tk-result"><small>First-contest participation</small><strong>~30% ↑</strong><span>Reported increase; baseline rate was not provided.</span></div><div class="tk-result"><small>Signup conversion</small><strong>Stable</strong><span>Maintained following the redesign.</span></div></div>
+  <p>Early-session engagement and repeat participation improved. More users progressed beyond promotional credits, and customer acquisition cost decreased. The exact CAC and revenue/LTV changes were not available, so I have not presented an unverified monetary uplift or claimed that long-term lifetime value was proven.</p>
+</section>
+
+<section class="pd-section pd-retro" id="pd-retro">
+  <div class="pd-kicker"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14"/></svg></span>Retrospective</div><h4>Measure sustained value, not just early activity.</h4>
+  <p>If I were leading this initiative today, I would run controlled A/B tests on different incentive amounts, establish cohort-level CAC and LTV tracking before launch, and evaluate long-term retention beyond the first contest. I'd also make simulated introductory experiences explicitly transparent, and establish a stronger risk and regulatory assessment framework before implementation.</p>
+  <blockquote>Incentives are not a substitute for product value. A sustainable acquisition model requires transparent rules, meaningful activation and evidence that value persists beyond the initial reward.</blockquote>
+</section>
+</article>
+<footer class="cs-footer"><a href="./" data-desktop>← Back to desktop</a><span>Harsh Belose</span></footer></main></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},all=Array.from(document.querySelectorAll('.cs-nav a[href^="#"]')),sections=all.map(function(el){return $(el.hash.slice(1))}),jump=$('cs-jump');
+function mark(i){all.forEach(function(el,n){el.classList.toggle('on',n===i);if(n===i)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')});if(sections[i])jump.value=sections[i].id;}
+function updateNav(){var threshold=window.innerWidth<=700?140:110,index=0;sections.forEach(function(sec,i){if(sec.getBoundingClientRect().top<=threshold)index=i});if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)index=sections.length-1;mark(index)}
+all.forEach(function(el,i){el.addEventListener('click',function(){mark(i)})});jump.onchange=function(){var sec=$(jump.value);if(sec){history.pushState(null,'','#'+sec.id);sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};window.addEventListener('scroll',updateNav,{passive:true});updateNav();
+$('cs-theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';try{localStorage.setItem('hb_theme',r.dataset.theme)}catch(e){};};
+
+})();
+</script><script>
+(function(){
+  /* Directory URL is canonical on static hosting; file previews resolve index.html directly. */
+  if(location.protocol==='file:')document.querySelectorAll('[data-desktop]').forEach(function(link){link.href='./index.html'});
+  window.addEventListener('pageshow',function(){try{var t=localStorage.getItem('hb_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}});
+})();
+</script></body></html>
