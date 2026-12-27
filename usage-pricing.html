@@ -94,33 +94,74 @@ html{scroll-padding-top:calc(var(--page-header) + 24px)}
 @media(max-width:950px){.cs-layout{grid-template-columns:170px minmax(0,1fr);gap:26px}.cs-nav{padding-right:0}}
 @media(max-width:700px){:root{--page-header:52px}html{scroll-padding-top:110px}.cs-top{padding:0 14px}.cs-top .cs-name{display:none}.cs-layout{display:block;padding:20px 18px 44px}.cs-nav{display:none}.cs-mobile-jump{display:block;position:sticky;top:var(--page-header);z-index:10;padding:8px 18px;background:var(--card);border-bottom:1px solid var(--line)}.cs-mobile-jump select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:8px;font:inherit;font-size:14px}.pricing-doc .pd-section{padding:30px 0 25px}.pricing-doc .pd-hero h3{font-size:42px}.pricing-doc p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Apple-inspired system typography, grouped surfaces and emoji cues. */
+:root{--group:#f2f2f5;--surface:#fff;--separator:rgba(60,60,67,.14);--ios-blue:#0074c9;color-scheme:light}
+:root[data-theme="dark"]{--group:#202025;--surface:#18181c;--separator:rgba(235,235,245,.12);--ios-blue:#64b4ff;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--group:#202025;--surface:#18181c;--separator:rgba(235,235,245,.12);--ios-blue:#64b4ff;color-scheme:dark}}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter Tight',system-ui,sans-serif;background:var(--card);-webkit-font-smoothing:antialiased}
+.apple-emoji{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-weight:400;font-style:normal;line-height:1.15;display:inline-block}
+.cs-top{background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-color:var(--separator)}
+.cs-home,.cs-theme{color:var(--ios-blue)}.cs-theme{background:var(--group);border:0;border-radius:12px;min-width:33px;min-height:33px}
+.cs-nav{border:1px solid var(--separator);border-radius:15px;padding:17px 10px;background:var(--group)}
+.cs-nav-title{padding:0 10px;font-size:11px;font-weight:600;color:var(--mute);text-transform:none}
+.cs-nav a{display:flex;align-items:center;gap:8px;border:0;border-radius:8px;margin:2px 0;padding:9px 10px;color:var(--ink);font-size:13px;white-space:normal;font-weight:500}
+.cs-nav a:hover{background:color-mix(in srgb,var(--surface) 65%,transparent)}
+.cs-nav a.on{background:var(--surface);color:var(--ios-blue);font-weight:650;box-shadow:0 1px 4px rgba(0,0,0,.06);border:0}
+.cs-nav-emoji{width:21px;flex:none;font-size:16px;text-align:center}
+.cs-nav .cs-nav-foot{margin-top:13px;padding:12px 10px 0;border-top-color:var(--separator);font-size:11px}
+.pd-avatar-row{display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.pd-avatar{width:62px;height:62px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,#dcebf8,#b6d7f1);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.025)}
+.pd-avatar .apple-emoji{font-size:39px}
+.pd-avatar-row b{font-size:14px;display:block;font-weight:650;line-height:1.25}.pd-avatar-row small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.pd-status{border-radius:99px;padding:5px 12px}
+.pd-facts{background:var(--group);border:0;border-radius:15px;padding:15px 16px}
+.pd-metrics>div,.pd-final-metrics>div{position:relative;background:var(--group);border:none;border-radius:20px;box-shadow:inset 0 0 0 1px var(--separator)}
+.pd-metric-emoji{font-size:23px;display:block!important;margin:0 0 11px!important;line-height:1.1!important}
+.pd-kicker{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;letter-spacing:0;font-weight:600}
+.pd-section-emoji{font-size:22px;width:33px;height:33px;border-radius:10px;background:var(--group);display:grid;place-items:center}
+.pd-glyph{font-size:24px;width:40px;height:40px;border-radius:12px;background:var(--surface)}
+.pd-problems>div,.pd-risk-grid>div,.pd-compare-card,.pd-architecture,.pd-simulator,.pd-impact-chart,.pd-workstreams{border-color:var(--separator);border-radius:20px;background:var(--group)}
+.pd-arch-node,.pd-steps span,.pd-dupe div,.pd-sim-result{background:var(--surface);border-color:var(--separator);border-radius:12px}
+.pd-arch-node .apple-emoji{font-size:15px;vertical-align:-1px;margin-right:2px}.pd-arch-pool{color:var(--ios-blue);background:color-mix(in srgb,var(--ios-blue) 10%,var(--surface));border-color:color-mix(in srgb,var(--ios-blue) 25%,transparent)}
+.pd-skus span{background:var(--group);border-radius:7px}
+.pd-sim-controls input{appearance:none;-webkit-appearance:none;height:5px;border-radius:5px;background:color-mix(in srgb,var(--ios-blue) 35%,var(--group));margin:8px 0 18px;accent-color:var(--ios-blue)}
+.pd-sim-controls input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0003;border:1px solid #0001}
+.pd-sim-controls input::-moz-range-thumb{width:23px;height:23px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0003}
+.pd-sim-controls input:focus-visible{outline:2px solid var(--ios-blue);outline-offset:5px}
+.pd-steps,.pd-dupe{background:var(--group);border-color:var(--separator);border-radius:15px}
+.pd-workstreams>div{border-color:var(--separator)}.pd-impact-hero{border-radius:20px}.pd-chart-track,.pd-chart-track i{border-radius:7px}
+.pd-retro blockquote{border-radius:0 15px 15px 0;background:var(--group);border-color:var(--ios-blue)}
+@media(max-width:950px){.pd-problems>div{grid-template-columns:40px minmax(0,1fr);}}
+@media(max-width:700px){.cs-nav{display:none}.cs-mobile-jump select{border:0;background:var(--group);border-radius:12px}.pd-avatar{width:50px;height:50px}.pd-avatar .apple-emoji{font-size:32px}.pd-metric-emoji{font-size:21px}.pd-facts{padding:12px}}
+
 </style></head><body>
 <header class="cs-top"><a href="index.html?case=pricing" class="cs-home">← Portfolio</a><span class="cs-name">Harsh Belose · SMARTe pricing revamp</span><button class="cs-theme" id="cs-theme" aria-label="Toggle color theme">◐</button></header>
 <div class="cs-mobile-jump"><label for="cs-jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Jump to section</label><select id="cs-jump" aria-label="Jump to section"><option value="pd-overview">Overview</option><option value="pd-problem">Problem</option><option value="pd-strategy">Strategy</option><option value="pd-system">Architecture</option><option value="pd-decisions">Decisions</option><option value="pd-risk">Risk</option><option value="pd-execution">Execution</option><option value="pd-impact">Impact</option><option value="pd-retro">Learnings</option></select></div>
-<div class="cs-layout"><aside class="cs-nav" aria-label="Case study navigation"><p class="cs-nav-title">On this page</p><a href="#pd-overview" class="on" aria-current="location">Overview</a><a href="#pd-problem">Problem</a><a href="#pd-strategy">Strategy</a><a href="#pd-system">Architecture</a><a href="#pd-decisions">Decisions</a><a href="#pd-risk">Risk</a><a href="#pd-execution">Execution</a><a href="#pd-impact">Impact</a><a href="#pd-retro">Learnings</a><p class="cs-nav-foot">SMARTe · Pricing &amp; monetization</p></aside><main>
+<div class="cs-layout"><aside class="cs-nav" aria-label="Case study navigation"><p class="cs-nav-title">On this page</p><a href="#pd-overview" class="on" aria-current="location"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">📄</span><span>Overview</span></a><a href="#pd-problem"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">🔍</span><span>Problem</span></a><a href="#pd-strategy"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">🎯</span><span>Strategy</span></a><a href="#pd-system"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">🧩</span><span>Architecture</span></a><a href="#pd-decisions"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">💡</span><span>Decisions</span></a><a href="#pd-risk"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">⚖️</span><span>Risk</span></a><a href="#pd-execution"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">🗓️</span><span>Execution</span></a><a href="#pd-impact"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">📈</span><span>Impact</span></a><a href="#pd-retro"><span class="apple-emoji cs-nav-emoji" aria-hidden="true">📝</span><span>Learnings</span></a><p class="cs-nav-foot">SMARTe · Pricing &amp; monetization</p></aside><main>
 <article class="pricing-doc">
-  <header class="pd-hero" id="pd-overview">
+  <header class="pd-hero" id="pd-overview"><div class="pd-avatar-row"><div class="pd-avatar" aria-hidden="true"><span class="apple-emoji">🧑🏽‍💻</span></div><div><b>Harsh Belose</b><small>Product Manager · SMARTe</small></div></div>
     <div class="pd-overline"><span>SMARTe</span><span class="pd-dot"></span><span>Platform & monetization</span><span class="pd-status">Shipped</span></div>
     <h3>From selling seats<br>to selling data.</h3>
     <p class="pd-lead">Building a usage-based monetization engine for a B2B sales intelligence platform — designed for adoption, scalable data delivery and API-led growth.</p>
     <div class="pd-facts"><div><small>Role</small><b>Sole Product Manager</b></div><div><small>Timeline</small><b>Jun 2025 – Jan 2026</b></div><div><small>Partners</small><b>Clay · Apollo</b></div></div>
     <div class="pd-metrics">
-      <div><strong>60–80%</strong><span>Higher revenue under the new model</span></div>
-      <div><strong>8 → 31</strong><span>Average users per client</span></div>
-      <div><strong>2×</strong><span>Credit consumption</span></div>
-      <div><strong>+51%</strong><span>New client onboarding</span></div>
+      <div><span class="pd-metric-emoji apple-emoji" aria-hidden="true">💰</span><strong>60–80%</strong><span>Higher revenue under the new model</span></div>
+      <div><span class="pd-metric-emoji apple-emoji" aria-hidden="true">👥</span><strong>8 → 31</strong><span>Average users per client</span></div>
+      <div><span class="pd-metric-emoji apple-emoji" aria-hidden="true">⚡</span><strong>2×</strong><span>Credit consumption</span></div>
+      <div><span class="pd-metric-emoji apple-emoji" aria-hidden="true">🚀</span><strong>+51%</strong><span>New client onboarding</span></div>
     </div>
     <p class="pd-note">Revenue comparison over approximately 11–12 months across different customer populations; not a same-customer expansion metric.</p>
   </header>
   
   <section id="pd-problem" class="pd-section">
-    <div class="pd-kicker">Business context</div><h4>Our unit of pricing no longer matched our unit of value.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">🔍</span>Business context</div><h4>Our unit of pricing no longer matched our unit of value.</h4>
     <p>SMARTe provides account and contact intelligence to Sales, Marketing and RevOps teams. Its original license-based model supported a standalone SaaS application. But as the business evolved into a data provider for external platforms and headless workflows, the model began to constrain both adoption and monetization.</p>
     <p>Through product adoption analysis, historical consumption patterns, competitor research and discussions with Sales and Customer Success, I identified three limitations.</p>
-    <div class="pd-problems"><div><span class="pd-glyph">↗</span><b>Adoption friction</b><p>Every additional user needed a paid license, creating a barrier to wider team adoption.</p></div><div><span class="pd-glyph">↔</span><b>API monetization</b><p>Charging for seats did not fit data consumed by other platforms or headless workflows.</p></div><div><span class="pd-glyph">≋</span><b>Granular value</b><p>Data and AI capabilities had different value and delivery costs, but the model lacked independent pricing flexibility.</p></div></div>
+    <div class="pd-problems"><div><span class="pd-glyph apple-emoji" aria-hidden="true">👥</span><b>Adoption friction</b><p>Every additional user needed a paid license, creating a barrier to wider team adoption.</p></div><div><span class="pd-glyph apple-emoji" aria-hidden="true">🔗</span><b>API monetization</b><p>Charging for seats did not fit data consumed by other platforms or headless workflows.</p></div><div><span class="pd-glyph apple-emoji" aria-hidden="true">💎</span><b>Granular value</b><p>Data and AI capabilities had different value and delivery costs, but the model lacked independent pricing flexibility.</p></div></div>
   </section>
   <section id="pd-strategy" class="pd-section">
-    <div class="pd-kicker">Product strategy</div><h4>Make access frictionless. Monetize consumption.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">🎯</span>Product strategy</div><h4>Make access frictionless. Monetize consumption.</h4>
     <p>Working with leadership, I helped define a strategy to remove the license dependency, allow unlimited users, monetize the specific value delivered, and establish a unified framework across the platform and APIs. The direction was agreed; the challenge was translating it into an extensible product system.</p>
     <div class="pd-compare">
       <div class="pd-compare-card"><div class="pd-compare-label">Before <span>License-based</span></div><div class="pd-seats"><div><i></i><small>Seat</small></div><div><i></i><small>Seat</small></div><div><i></i><small>Seat</small></div></div><div class="pd-compare-rule"></div><b>Revenue follows seats</b><p>Additional user requires a license. Data consumption is constrained by the existing access model.</p></div>
@@ -129,23 +170,23 @@ html{scroll-padding-top:calc(var(--page-header) + 24px)}
     <p class="pd-caption">The conceptual shift: from access-based monetization to consumption-based monetization.</p>
   </section>
   <section id="pd-system" class="pd-section">
-    <div class="pd-kicker">System architecture</div><h4>One credit currency. Independently configurable SKUs.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">🧩</span>System architecture</div><h4>One credit currency. Independently configurable SKUs.</h4>
     <p>I designed the SKU and credit consumption framework to separate the data product, its consumption cost, access permissions and delivery channel, allowing future data and AI capabilities to join the same monetization system.</p>
     <figure class="pd-architecture">
-      <div class="pd-arch-node"><b>Subscription & contracted credits</b><small>Commercial plan and credit allocation</small></div><div class="pd-flow"></div>
-      <div class="pd-arch-node pd-arch-pool"><b>Organization credit pool</b><small>Shared balance across users and workflows</small></div><div class="pd-flow"></div>
-      <div class="pd-arch-row"><div class="pd-arch-node"><b>Entitlements</b><small>Org permissions · User limits</small></div><div class="pd-arch-node"><b>Metering rules</b><small>Delivery history · Validity</small></div></div><div class="pd-flow"></div>
-      <div class="pd-arch-node pd-sku-node"><b>SKU & credit engine</b><div class="pd-skus"><span>Lead Basic</span><span>Direct Dial</span><span>Account Basic</span><span>Technographics</span><span>Signals</span><span>Future AI SKUs</span></div><small>Independent consumption costs and charging logic</small></div><div class="pd-flow"></div>
+      <div class="pd-arch-node"><b><span class="apple-emoji" aria-hidden="true">💳</span> Subscription & contracted credits</b><small>Commercial plan and credit allocation</small></div><div class="pd-flow"></div>
+      <div class="pd-arch-node pd-arch-pool"><b><span class="apple-emoji" aria-hidden="true">🪙</span> Organization credit pool</b><small>Shared balance across users and workflows</small></div><div class="pd-flow"></div>
+      <div class="pd-arch-row"><div class="pd-arch-node"><b><span class="apple-emoji" aria-hidden="true">🔐</span> Entitlements</b><small>Org permissions · User limits</small></div><div class="pd-arch-node"><b><span class="apple-emoji" aria-hidden="true">⏱️</span> Metering rules</b><small>Delivery history · Validity</small></div></div><div class="pd-flow"></div>
+      <div class="pd-arch-node pd-sku-node"><b><span class="apple-emoji" aria-hidden="true">⚙️</span> SKU & credit engine</b><div class="pd-skus"><span>Lead Basic</span><span>Direct Dial</span><span>Account Basic</span><span>Technographics</span><span>Signals</span><span>Future AI SKUs</span></div><small>Independent consumption costs and charging logic</small></div><div class="pd-flow"></div>
       <div class="pd-arch-row pd-three"><div class="pd-arch-node"><b>Web platform</b></div><div class="pd-arch-node"><b>Public APIs</b></div><div class="pd-arch-node"><b>Partner platforms</b></div></div><div class="pd-flow"></div>
-      <div class="pd-arch-node pd-arch-end"><b>Metering, billing & reporting</b><small>Usage Overview · Credit Statement · Consumption History</small></div>
+      <div class="pd-arch-node pd-arch-end"><b><span class="apple-emoji" aria-hidden="true">📊</span> Metering, billing & reporting</b><small>Usage Overview · Credit Statement · Consumption History</small></div>
       <figcaption>Conceptual monetization architecture — not an internal engineering diagram.</figcaption>
     </figure>
   </section>
   <section id="pd-decisions" class="pd-section">
-    <div class="pd-kicker">Key product decisions</div><h4>Design for adoption without losing control of consumption.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">💡</span>Key product decisions</div><h4>Design for adoption without losing control of consumption.</h4>
     <p class="pd-decision-title">01 · Shared pool, individual limits</p><p>Unlimited users remove adoption friction but introduce the risk of one user consuming a disproportionate share of the organization's balance. I defined an organization-level shared credit pool with configurable individual consumption limits. A limit controls spend; it does not reserve credits.</p>
     <div class="pd-simulator">
-      <div class="pd-sim-top"><div><small>Organization pool</small><strong><span id="pd-org">9,200</span> <em>credits</em></strong></div><span class="pd-tag">Illustrative</span></div>
+      <div class="pd-sim-top"><div><small>Organization pool</small><strong><span id="pd-org">9,200</span> <em>credits</em></strong></div><span class="pd-tag"><span class="apple-emoji" aria-hidden="true">🧪</span> Illustrative</span></div>
       <div class="pd-bar"><i id="pd-org-bar" style="width:92%"></i></div>
       <div class="pd-sim-controls"><label for="pd-limit">Individual spending limit <b id="pd-limit-val">2,000</b></label><input id="pd-limit" type="range" min="1000" max="5000" step="500" value="2000"><label for="pd-used">Credits consumed <b id="pd-used-val">800</b></label><input id="pd-used" type="range" min="0" max="2000" step="100" value="800"></div>
       <div class="pd-sim-result"><div><small>Available to this user</small><strong id="pd-remaining">1,200</strong></div><span>Limited by remaining user allowance and organization balance.</span></div>
@@ -158,27 +199,27 @@ html{scroll-padding-top:calc(var(--page-header) + 24px)}
     <p class="pd-decision-title">04 · Build for future monetization</p><p>By keeping SKU costs configurable rather than tightly coupling credit deductions to features, the framework could extend to new data services and AI products without rebuilding billing.</p>
   </section>
   <section class="pd-section" id="pd-risk">
-    <div class="pd-kicker">Commercial risk</div><h4>Revenue predictability was the hardest trade-off.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">⚖️</span>Commercial risk</div><h4>Revenue predictability was the hardest trade-off.</h4>
     <p>Removing seat-based charges introduced uncertainty about deal values, credit consumption, renewals and recurring revenue. Existing customers could also spend less under the new model.</p>
     <div class="pd-risk-grid"><div><b>Forecast from history</b><p>Used historical consumption patterns to estimate customer credit requirements.</p></div><div><b>Encourage commitment</b><p>Introduced volume-based pricing tiers to encourage larger credit commitments.</p></div><div><b>Validate after launch</b><p>Monitored consumption and revenue to assess commercial assumptions.</p></div></div>
     <p>We accepted a degree of short-term revenue uncertainty as part of a long-term strategic move towards data-led monetization.</p>
   </section>
   <section id="pd-execution" class="pd-section">
-    <div class="pd-kicker">Execution & migration</div><h4>Translate strategy into a cross-functional transformation.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">🗓️</span>Execution & migration</div><h4>Translate strategy into a cross-functional transformation.</h4>
     <p>As the sole Product Manager, I owned the requirements, prioritization, roadmap and engineering execution, coordinating with leadership, design, engineering, Sales, CSM, Finance and Product Operations.</p>
     <div class="pd-workstreams"><div><b>Pricing & subscriptions</b><span>Shift commercial packaging from licenses to credits.</span></div><div><b>User management</b><span>Unlimited users with controlled consumption.</span></div><div><b>SKU engine</b><span>Granular and configurable charging.</span></div><div><b>Data reveals</b><span>Deliver and monetize individual data products.</span></div><div><b>Usage Overview</b><span>Visibility into usage and delivery.</span></div><div><b>Credit Statement</b><span>Transparency into credit deductions.</span></div><div><b>Public APIs & partners</b><span>Consumption-based data monetization beyond the platform.</span></div></div>
     <h5>Phased rollout</h5><div class="pd-timeline"><div><time>Jun 2025</time><b>Discovery & strategy</b><p>Usage analysis, competitive research and monetization direction.</p></div><div><time>Nov 2025</time><b>Phased launch</b><p>Initial production rollout, preserving existing commitments.</p></div><div><time>Jan 2026</time><b>Full product rollout</b><p>Completed phased release; existing customers transitioned at renewal.</p></div></div>
     <p>New customers entered the usage-based model directly. Existing paying customers retained commercial commitments until renewal, separating the technical release from the commercial migration.</p>
   </section>
   <section id="pd-impact" class="pd-section">
-    <div class="pd-kicker">Business impact</div><h4>Greater adoption and a new path to revenue.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">📈</span>Business impact</div><h4>Greater adoption and a new path to revenue.</h4>
     <div class="pd-impact-hero"><strong>60–80%</strong><div><b>Higher revenue under usage-based pricing</b><p>Compared with the previous model over approximately 11–12 months. Customer populations differed, so this is not a like-for-like ARR expansion measure.</p></div></div>
     <div class="pd-impact-chart"><b>Average users per client</b><div class="pd-chart-row"><span>Before</span><div class="pd-chart-track"><i style="width:25.81%"></i></div><strong>8</strong></div><div class="pd-chart-row"><span>After</span><div class="pd-chart-track pd-after"><i style="width:100%"></i></div><strong>31</strong></div><small>Nearly fourfold increase in average users per client.</small></div>
     <div class="pd-final-metrics"><div><strong>2×</strong><span>Credit consumption</span></div><div><strong>+51%</strong><span>New client onboarding</span></div><div><strong>2</strong><span>API partnerships</span></div></div>
     <div class="pd-partners"><span>Clay</span><span>Apollo</span><p>SMARTe began participating in the broader data ecosystem as an API partner.</p></div>
   </section>
   <section id="pd-retro" class="pd-section pd-retro">
-    <div class="pd-kicker">Retrospective</div><h4>Forecast before transforming the revenue model.</h4>
+    <div class="pd-kicker"><span class="apple-emoji pd-section-emoji" aria-hidden="true">📝</span>Retrospective</div><h4>Forecast before transforming the revenue model.</h4>
     <p>If I were leading the transformation again, I would define a revenue forecasting framework before changing the pricing model. Historical consumption gave us a starting point, but structured forecasting would have helped anticipate consumption, deal values, renewals and commercial risk earlier.</p>
     <blockquote>A pricing transformation is not just a billing or packaging exercise. It changes product adoption, customer behavior, sales forecasting and the economics of the business.</blockquote>
   </section>
