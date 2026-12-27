@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMARTe Pricing Revamp | Harsh Belose</title><meta name="description" content="How Harsh Belose led SMARTe’s transition to usage-based monetization, including SKU architecture, adoption, commercial trade-offs and rollout."><meta property="og:type" content="article"><meta property="og:title" content="From selling seats to selling data — Harsh Belose"><meta property="og:description" content="SMARTe pricing and monetization case study"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#faf8f4;--card:#fff;--ink:#141414;--mute:#85817a;--line:rgba(20,20,20,.08);--sh:0 10px 34px rgba(60,50,30,.09);--hi:#e4572e;--folder:#cfe6fb;--folder2:#a9d0f5;--dkbg:#17171b;--ph1:#efe6d6;--ph2:#f7d9c8;--phc:#6b5f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMARTe Pricing Revamp | Harsh Belose</title><meta name="description" content="How Harsh Belose led SMARTe’s transition to usage-based monetization, including SKU architecture, adoption, commercial trade-offs and rollout."><meta property="og:type" content="article"><meta property="og:title" content="From selling seats to selling data — Harsh Belose"><meta property="og:description" content="SMARTe pricing and monetization case study"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem('hb_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<style>:root{--bg:#faf8f4;--card:#fff;--ink:#141414;--mute:#85817a;--line:rgba(20,20,20,.08);--sh:0 10px 34px rgba(60,50,30,.09);--hi:#e4572e;--folder:#cfe6fb;--folder2:#a9d0f5;--dkbg:#17171b;--ph1:#efe6d6;--ph2:#f7d9c8;--phc:#6b5f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--card:#1b1b1f;--ink:#f2f2f0;--mute:#8f8f98;--line:rgba(255,255,255,.09);--sh:0 12px 32px rgba(0,0,0,.45);--folder:#4a6f94;--folder2:#3a5877;--dkbg:#26262c;--hi:#ff7a4d;--ph1:#26231f;--ph2:#33261f;--phc:#b9ad98;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f0f11;--card:#1b1b1f;--ink:#f2f2f0;--mute:#8f8f98;--line:rgba(255,255,255,.09);--sh:0 12px 32px rgba(0,0,0,.45);--folder:#4a6f94;--folder2:#3a5877;--dkbg:#26262c;--hi:#ff7a4d;--ph1:#26231f;--ph2:#33261f;--phc:#b9ad98;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -167,8 +168,35 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
 .pd-problems .pd-symbol{display:grid;place-items:center;width:36px;height:36px;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--separator);margin-bottom:12px}
 @media(max-width:700px){.pd-hero-intro{display:block}.pricing-doc .pd-hero h3{font-size:clamp(36px,9vw,52px)}.pd-metrics>div,.pd-final-metrics>div{padding-right:14px;padding-top:44px}.pd-metrics>div .pd-symbol,.pd-final-metrics>div .pd-symbol{top:9px;right:10px;width:26px;height:26px;padding:4px}}
 @media(max-width:390px){.pd-final-metrics>div{padding:14px 46px 14px 14px}.pd-final-metrics>div .pd-symbol{top:50%;transform:translateY(-50%)}}
+
+/* Shared portfolio workspace navigation. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:portfolio-fade-out .20s ease both}
+  ::view-transition-new(root){animation:portfolio-fade-in .24s ease both}
+  ::view-transition-group(portfolio-menu){animation-duration:.24s}
+  @keyframes portfolio-fade-out{from{opacity:1}to{opacity:0}}
+  @keyframes portfolio-fade-in{from{opacity:0}to{opacity:1}}
+  @supports not (view-transition-name:root){body{animation:portfolio-fade-in .18s ease both}}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(portfolio-menu){animation-duration:.001s!important}}
+
+/* The same menu bar and workspace palette as the desktop. */
+:root{--page-header:48px}
+body{background:var(--bg);font-family:"Inter Tight",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+.cs-top{view-transition-name:portfolio-menu;padding:0 28px;gap:22px;height:var(--page-header);background:var(--bg);box-shadow:none;border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start}
+.cs-home{display:flex;align-items:center;gap:12px;color:var(--ink);padding:0;border:0;background:none;border-radius:6px;font-weight:500;font-size:15px}
+.cs-home b{font-size:16px;font-weight:700}.cs-home:hover{background:none;color:var(--ios-blue)}
+.cs-home small{font-size:13px;color:var(--mute);font-weight:500}
+.cs-top .cs-name{font-size:14px;font-weight:500;color:var(--mute);text-align:left}
+.cs-theme{margin-left:auto;width:30px;height:30px;background:none;border:0;border-radius:8px;font-size:16px}
+.cs-theme:hover{background:var(--group)}
+.cs-nav{border-radius:22px}.cs-layout main{border-radius:28px}
+.cs-footer a{color:var(--ink)}.cs-footer a:hover{color:var(--ios-blue)}
+@media(max-width:700px){:root{--page-header:48px}.cs-top{padding:0 16px;gap:14px}.cs-top .cs-name{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs-home{gap:7px;font-size:14px;flex:none}.cs-home small{font-size:12px}.cs-layout main{border-radius:20px}}
+@media(max-width:370px){.cs-top .cs-name{max-width:120px}}
 </style></head><body>
-<header class="cs-top"><a href="index.html?case=pricing" class="cs-home">‹ Desktop</a><span class="cs-name">SMARTe · Pricing Revamp</span><button class="cs-theme" id="cs-theme" aria-label="Toggle color theme">◐</button></header>
+<header class="cs-top"><a href="./" class="cs-home" data-desktop><b>HB</b><small aria-hidden="true">‹</small><span>Desktop</span></a><span class="cs-name">SMARTe · Pricing Revamp</span><button class="cs-theme" id="cs-theme" aria-label="Toggle color theme">◐</button></header>
 <div class="cs-mobile-jump"><label for="cs-jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Jump to section</label><select id="cs-jump" aria-label="Jump to section"><option value="pd-overview">Overview</option><option value="pd-problem">Problem</option><option value="pd-strategy">Strategy</option><option value="pd-system">Architecture</option><option value="pd-decisions">Decisions</option><option value="pd-risk">Risk</option><option value="pd-execution">Execution</option><option value="pd-impact">Impact</option><option value="pd-retro">Learnings</option></select></div>
 <div class="cs-layout"><aside class="cs-nav" aria-label="Case study navigation"><p class="cs-nav-title">On this page</p><a href="#pd-overview" class="on" aria-current="location"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>Overview</span></a><a href="#pd-problem"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.5 4.5"/></svg></span><span>Problem</span></a><a href="#pd-strategy"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span><span>Strategy</span></a><a href="#pd-system"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><span>Architecture</span></a><a href="#pd-decisions"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.5 16c0-2-2.5-3-2.5-6a6 6 0 1 1 12 0c0 3-2.5 4-2.5 6M9 17h6M10 20h4"/></svg></span><span>Decisions</span></a><a href="#pd-risk"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.5 4.5a1.7 1.7 0 0 1 3 0l7.4 13a1.7 1.7 0 0 1-1.5 2.5H4.6a1.7 1.7 0 0 1-1.5-2.5Z"/><path d="M12 9v4.5M12 16.5h.01"/></svg></span><span>Risk</span></a><a href="#pd-execution"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 9h16M8 3v4M16 3v4m-7 8 2 2 4-4"/></svg></span><span>Execution</span></a><a href="#pd-impact"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4v16h16M8 15l4-5 3 2 5-6M16 6h4v4"/></svg></span><span>Impact</span></a><a href="#pd-retro"><span class="pd-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14"/></svg></span><span>Learnings</span></a><p class="cs-nav-foot">SMARTe · Pricing &amp; monetization</p></aside><main>
 <article class="pricing-doc">
@@ -256,16 +284,22 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
     <blockquote>A pricing transformation is not just a billing or packaging exercise. It changes product adoption, customer behavior, sales forecasting and the economics of the business.</blockquote>
   </section>
 </article>
-<footer class="cs-footer"><a href="index.html?case=pricing">← Back to portfolio</a><span>Harsh Belose</span></footer></main></div>
+<footer class="cs-footer"><a href="./" data-desktop>← Back to desktop</a><span>Harsh Belose</span></footer></main></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},all=Array.from(document.querySelectorAll('.cs-nav a[href^="#"]')),sections=all.map(function(el){return $(el.hash.slice(1))}),jump=$('cs-jump');
 function mark(i){all.forEach(function(el,n){el.classList.toggle('on',n===i);if(n===i)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')});if(sections[i])jump.value=sections[i].id;}
 function updateNav(){var threshold=window.innerWidth<=700?140:110,index=0;sections.forEach(function(sec,i){if(sec.getBoundingClientRect().top<=threshold)index=i});if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)index=sections.length-1;mark(index)}
 all.forEach(function(el,i){el.addEventListener('click',function(){mark(i)})});jump.onchange=function(){var sec=$(jump.value);if(sec){history.pushState(null,'','#'+sec.id);sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};window.addEventListener('scroll',updateNav,{passive:true});updateNav();
-$('cs-theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';};
+$('cs-theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';try{localStorage.setItem('hb_theme',r.dataset.theme)}catch(e){};};
 var limit=$('pd-limit'),used=$('pd-used'),fmt=function(x){return Number(x).toLocaleString('en-US')};
 function update(){var l=+limit.value;used.max=l;var u=Math.min(+used.value,l);used.value=u;$('pd-limit-val').textContent=fmt(l);$('pd-used-val').textContent=fmt(u);$('pd-org').textContent=fmt(10000-u);$('pd-org-bar').style.width=((10000-u)/100)+'%';$('pd-remaining').textContent=fmt(Math.min(l-u,10000-u))}
 limit.oninput=used.oninput=update;update();
+})();
+</script><script>
+(function(){
+  /* Directory URL is canonical on static hosting; file previews resolve index.html directly. */
+  if(location.protocol==='file:')document.querySelectorAll('[data-desktop]').forEach(function(link){link.href='./index.html'});
+  window.addEventListener('pageshow',function(){try{var t=localStorage.getItem('hb_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}});
 })();
 </script></body></html>
