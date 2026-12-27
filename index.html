@@ -9,6 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('hb_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style>
 :root{--bg:#faf8f4;--card:#fff;--ink:#141414;--mute:#85817a;--line:rgba(20,20,20,.08);--sh:0 10px 34px rgba(60,50,30,.09);--hi:#e4572e;--folder:#cfe6fb;--folder2:#a9d0f5;--dkbg:#17171b;--ph1:#efe6d6;--ph2:#f7d9c8;--phc:#6b5f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--card:#1b1b1f;--ink:#f2f2f0;--mute:#8f8f98;--line:rgba(255,255,255,.09);--sh:0 12px 32px rgba(0,0,0,.45);--folder:#4a6f94;--folder2:#3a5877;--dkbg:#26262c;--hi:#ff7a4d;--ph1:#26231f;--ph2:#33261f;--phc:#b9ad98;color-scheme:dark}}
@@ -301,6 +302,20 @@ html[data-focus] #wResume{display:flex}html[data-focus] #wWeather{display:none}
 .pricing-preview .pp-note{font-size:12px;color:var(--mute);margin:10px 0 0;line-height:1.45;max-width:none}
 .pp-read{display:inline-flex;gap:12px;align-items:center;justify-content:center;padding:12px 19px;background:var(--ink);color:var(--bg);font-weight:650;font-size:15px;text-decoration:none;border-radius:11px;margin-top:20px;transition:opacity .15s}.pp-read:hover{opacity:.82}.pp-read:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 @media(max-width:700px){.pp-label{font-size:11px}.pp-metrics>div{padding:11px}.pricing-preview .sm{font-size:15px}.pp-read{width:100%}}
+
+/* Shared portfolio workspace navigation. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:portfolio-fade-out .20s ease both}
+  ::view-transition-new(root){animation:portfolio-fade-in .24s ease both}
+  ::view-transition-group(portfolio-menu){animation-duration:.24s}
+  @keyframes portfolio-fade-out{from{opacity:1}to{opacity:0}}
+  @keyframes portfolio-fade-in{from{opacity:0}to{opacity:1}}
+  @supports not (view-transition-name:root){body{animation:portfolio-fade-in .18s ease both}}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(portfolio-menu){animation-duration:.001s!important}}
+
+.bar{view-transition-name:portfolio-menu}
 </style>
 <script>try{if(localStorage.getItem("hb_focus")!=="0")document.documentElement.setAttribute("data-focus","")}catch(e){document.documentElement.setAttribute("data-focus","")}</script>
 <script>function lgf(i){var p=i.parentNode;if(p)p.classList.add("nolg");i.remove()}</script>
@@ -429,7 +444,7 @@ function op(k){
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){op(b.dataset.f)}});
 $('x').onclick=function(){ov.classList.remove('on')};ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.classList.remove('on')});
-$('th').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+$('th').onclick=function(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';try{localStorage.setItem('hb_theme',r.dataset.theme)}catch(e){}};
 /* draggable widgets */
 var z=10;document.querySelectorAll('.w').forEach(function(el){var sx,sy,ox=0,oy=0;
 el.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;if(el.id==='wMusic'&&!e.target.closest('.gr'))return;el._mv=false;sx=e.clientX;sy=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('drag');el.style.zIndex=++z;el._d=true});
@@ -496,5 +511,17 @@ $('wt2').textContent=Math.round(j.current.temperature_2m)+'°';$('wd').innerHTML
 function ist(){var t=new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata',hour12:false});return new Date(t)}
 </script>
 <script>if(new URLSearchParams(location.search).get("case")==="pricing"){op("pricing")}</script>
+<script>
+(function(){
+  var requestedFromPreview=false;
+  document.addEventListener('click',function(e){
+    if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.target.closest&&e.target.closest('a.pp-read'))requestedFromPreview=true;
+  });
+  window.addEventListener('pageshow',function(e){
+    try{var t=localStorage.getItem('hb_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(err){}
+    if(e.persisted&&requestedFromPreview){var modal=document.getElementById('ov');if(modal)modal.classList.remove('on');requestedFromPreview=false}
+  });
+})();
+</script>
 </body>
 </html>
